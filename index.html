@@ -805,52 +805,14 @@
             class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
         </div>
 
-        <!-- Chọn kiểu gắn nội dung -->
         <div>
-          <span class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Cách chạy ứng dụng</span>
-          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
-            <button id="btn-type-link" type="button"
-              class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs transition-colors">
-              🔗 Đường dẫn / URL
-            </button>
-            <button id="btn-type-html" type="button"
-              class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
-              ⚡ Chạy trực tiếp HTML
-            </button>
-          </div>
-          <input type="hidden" id="field-type" value="link">
-        </div>
-
-        <div id="group-path" class="space-y-2">
-          <label for="field-path" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
-            Đường dẫn thư mục con hoặc Link (GitHub / Web) <span class="text-rose-500">*</span>
+          <label for="field-path" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+            Đường dẫn file HTML trên GitHub hoặc Link URL <span class="text-rose-500">*</span>
           </label>
-          <input id="field-path" type="text" placeholder="VD: https://github.com/.../bai1.html hoặc toan12/oxyz.html"
+          <input id="field-path" type="text" required placeholder="VD: toan12/oxyz.html hoặc https://codethaytruong.github.io/..."
             class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-blue-700 dark:text-blue-300 cursor-pointer">
-            <input id="field-embed-link" type="checkbox" checked class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
-            <span>Chạy trực tiếp trong trang (tự động chuyển link GitHub .html thành web)</span>
-          </label>
-          <p class="text-xs text-slate-500 dark:text-slate-400">
-            Hỗ trợ link <strong>GitHub</strong> (<code class="font-mono">github.com/.../blob/...html</code>, <code class="font-mono">raw.githubusercontent.com</code>), <strong>GitHub Pages</strong>, hoặc đường dẫn thư mục con (<code class="font-mono">toan12/oxyz.html</code>).
-          </p>
-        </div>
-
-        <div id="group-html" class="hidden space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <label for="field-html-code" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Mã nguồn HTML <span class="text-rose-500">*</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">
-              <i data-lucide="file-up" class="w-3.5 h-3.5"></i>
-              <span>Chọn file .html từ máy</span>
-              <input id="field-html-file" type="file" accept=".html,.htm" class="hidden">
-            </label>
-          </div>
-          <textarea id="field-html-code" rows="6" placeholder="Dán toàn bộ mã <!DOCTYPE html>... vào đây hoặc bấm 'Chọn file .html từ máy' ở trên"
-            class="w-full p-3 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-          <p id="html-size-hint" class="text-xs text-slate-500 dark:text-slate-400">
-            Ứng dụng sẽ chạy trực tiếp thành trang web tương tác ngay khi bấm vào thẻ.
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Dùng đường dẫn thư mục con trong kho GitHub (vd: <code class="font-mono">toan12/bai1.html</code>) hoặc dán link web bất kỳ.
           </p>
         </div>
 
@@ -1086,45 +1048,6 @@
     </div>
   </div>
 
-  <!-- Modal: Direct HTML App Runner -->
-  <div id="modal-runner" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex flex-col p-2 sm:p-4">
-    <div class="w-full h-full max-w-7xl mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col">
-      <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div id="runner-icon" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-lg shrink-0 overflow-hidden">⚡</div>
-          <div class="min-w-0">
-            <h3 id="runner-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Đang chạy ứng dụng</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Chế độ chạy trực tiếp HTML · Code Thầy Trường</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-runner-newtab" type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <i data-lucide="external-link" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Mở tab mới</span>
-          </button>
-          <button id="btn-runner-close" type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity">
-            <i data-lucide="x" class="w-4 h-4"></i>
-            <span>Đóng</span>
-          </button>
-        </div>
-      </div>
-      <div class="relative flex-1 flex flex-col bg-white dark:bg-slate-950 overflow-hidden">
-        <div id="runner-status" class="hidden absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center bg-slate-50/95 dark:bg-slate-950/95 space-y-3">
-          <div id="runner-status-icon" class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-            <i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i>
-          </div>
-          <h4 id="runner-status-title" class="text-base font-bold text-slate-900 dark:text-white">Đang tải ứng dụng HTML...</h4>
-          <p id="runner-status-desc" class="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed"></p>
-        </div>
-        <iframe id="runner-iframe" title="Ứng dụng HTML chạy trực tiếp"
-          class="w-full flex-1 border-0 bg-white"
-          sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-same-origin"></iframe>
-      </div>
-    </div>
-  </div>
-
   <!-- Modal: Google Sheet Sync -->
   <div id="modal-sheet" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
@@ -1344,17 +1267,15 @@
       },
       {
         id: 'congcu-quayso',
-        type: 'html',
-        title: 'Gọi Tên Ngẫu Nhiên (Chạy trực tiếp)',
-        path: 'html-nhung-truc-tiep',
-        htmlCode: '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gọi Tên Ngẫu Nhiên</title><style>body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:20px;box-sizing:border-box}.box{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:32px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}h1{margin:0 0 8px;font-size:24px}p{margin:0 0 20px;color:#cbd5e1;font-size:14px}.result{font-size:32px;font-weight:800;padding:24px 16px;border-radius:16px;background:rgba(15,23,42,.6);border:2px solid #38bdf8;margin-bottom:20px;min-height:42px;color:#38bdf8}textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(15,23,42,.5);color:#fff;padding:12px;font-size:14px;resize:vertical;margin-bottom:16px}button{background:#2563eb;color:#fff;border:0;padding:14px 28px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;width:100%}button:hover{background:#1d4ed8}</style></head><body><div class="box"><h1>🎯 Gọi Tên Ngẫu Nhiên</h1><p>Ứng dụng mẫu chạy trực tiếp mã HTML ngay trong Code Thầy Trường</p><div id="res" class="result">Nhấn nút để quay!</div><textarea id="names" rows="4">Nguyễn Minh Anh\nTrần Gia Bảo\nLê Thảo Nhi\nPhạm Đức Huy\nHoàng Khánh Linh\nVõ Quốc Khánh</textarea><button id="go">Quay chọn học sinh</button></div><script>const b=document.getElementById("go"),r=document.getElementById("res"),t=document.getElementById("names");b.onclick=()=>{const list=t.value.split(/\\n+/).map(s=>s.trim()).filter(Boolean);if(!list.length)return;let i=0;b.disabled=true;const iv=setInterval(()=>{r.textContent=list[Math.floor(Math.random()*list.length)];if(++i>18){clearInterval(iv);b.disabled=false;r.style.color="#4ade80";}},70);r.style.color="#38bdf8";};<\\/script></body></html>',
+        title: 'Vòng Quay Gọi Tên Lớp Học',
+        path: 'congcu/vong-quay-goi-ten.html',
         category: 'Ngoại ngữ & Công cụ',
-        desc: 'Tiện ích lớp học mẫu được nhúng trực tiếp mã HTML — bấm vào là chạy ngay thành trang web!',
+        desc: 'Tiện ích lớp học tương tác nhanh gọn, sẵn sàng tùy chỉnh theo nhu cầu giảng dạy.',
         icon: '🎯',
         color: 'emerald',
-        tags: ['Chạy trực tiếp', 'Lớp học', 'Mẫu'],
-        newTab: false,
-        pinned: true
+        tags: ['Tiện ích', 'Lớp học', 'Mẫu'],
+        newTab: true,
+        pinned: false
       }
     ];
     // __LINKS_CONFIG_END__
@@ -2195,12 +2116,14 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // SIMPLE, CLEAN USER CARD (Entire card is clickable!)
+    // SIMPLE, CLEAN USER CARD (Bấm vào bất kỳ chỗ nào trên thẻ để mở thẳng link!)
     function renderUserCard(item) {
       const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
-      const isDirectHtml = item.type === 'html' || Boolean(item.embedLink);
       const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
-      const cardInner = `
+
+      return `
+        <a href="${escapeHtml(item.path)}" ${targetAttr}
+          class="card-hover group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 overflow-hidden focus:outline-none focus:ring-2 focus:ring-blue-500">
           <div class="h-1.5 w-full bg-gradient-to-r ${theme.bar}"></div>
           <div class="p-6 flex-1 flex flex-col text-left w-full">
             <div class="flex items-center justify-between gap-3 mb-4">
@@ -2217,28 +2140,14 @@
             </h3>
 
             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1 mb-5">
-              ${escapeHtml(item.desc || 'Nhấn để mở nội dung tương tác.')}
+              ${escapeHtml(item.desc || 'Nhấn để mở ứng dụng.')}
             </p>
 
             <div class="flex items-center gap-1.5 text-sm font-semibold ${theme.linkText} mt-auto">
-              <span>${isDirectHtml ? 'Chạy ngay' : 'Mở ngay'}</span>
-              <i data-lucide="${isDirectHtml ? 'play' : 'arrow-right'}" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              <span>Mở ngay</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
             </div>
-          </div>`;
-
-      if (isDirectHtml) {
-        return `
-          <button type="button" data-action="run" data-id="${escapeHtml(item.id)}"
-            class="card-hover group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 overflow-hidden focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
-            ${cardInner}
-          </button>
-        `;
-      }
-
-      return `
-        <a href="${escapeHtml(item.path)}" ${targetAttr}
-          class="card-hover group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 overflow-hidden focus:outline-none focus:ring-2 focus:ring-blue-500">
-          ${cardInner}
+          </div>
         </a>
       `;
     }
@@ -2304,27 +2213,21 @@
 
             <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 mb-3">
               <div class="flex items-center gap-1.5 min-w-0">
-                <i data-lucide="${item.type === 'html' ? 'zap' : 'folder'}" class="w-3.5 h-3.5 ${item.type === 'html' ? 'text-emerald-500' : 'text-slate-400'} shrink-0"></i>
-                <code class="text-xs font-mono text-slate-600 dark:text-slate-300 truncate" title="${escapeHtml(item.type === 'html' ? 'Mã HTML nhúng trực tiếp' : item.path)}">${escapeHtml(item.type === 'html' ? 'Chạy trực tiếp HTML (' + Math.max(1, Math.round((item.htmlCode || '').length / 1024)) + ' KB)' : item.path)}</code>
+                <i data-lucide="folder" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <code class="text-xs font-mono text-slate-600 dark:text-slate-300 truncate" title="${escapeHtml(item.path)}">${escapeHtml(item.path)}</code>
               </div>
-              ${item.type === 'html' ? '' : `<button type="button" data-action="copy" data-path="${escapeHtml(item.path)}" title="Sao chép đường dẫn"
+              <button type="button" data-action="copy" data-path="${escapeHtml(item.path)}" title="Sao chép đường dẫn"
                 class="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 shrink-0 p-1 rounded">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              </button>`}
+              </button>
             </div>
 
             <div class="flex justify-end pt-1 mt-auto">
-              ${item.type === 'html' || item.embedLink
-                ? `<button type="button" data-action="run" data-id="${escapeHtml(item.id)}"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}">
-                    <span>Chạy trực tiếp</span>
-                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
-                  </button>`
-                : `<a href="${escapeHtml(item.path)}" ${targetAttr}
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}">
-                    <span>Mở thử</span>
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                  </a>`}
+              <a href="${escapeHtml(item.path)}" ${targetAttr}
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}">
+                <span>Mở trang</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
             </div>
           </div>
         </article>
@@ -2387,17 +2290,11 @@
               class="p-2 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
-            ${item.type === 'html' || item.embedLink
-              ? `<button type="button" data-action="run" data-id="${escapeHtml(item.id)}"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}">
-                  <span>Chạy</span>
-                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
-                </button>`
-              : `<a href="${escapeHtml(item.path)}" ${targetAttr}
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}">
-                  <span>Mở</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>`}
+            <a href="${escapeHtml(item.path)}" ${targetAttr}
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}">
+              <span>Mở</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
         </article>
       `;
@@ -2445,136 +2342,6 @@
     }
 
     // Modal Handlers
-    function setLinkFormType(type) {
-      const isHtml = type === 'html';
-      document.getElementById('field-type').value = isHtml ? 'html' : 'link';
-      document.getElementById('group-path').classList.toggle('hidden', isHtml);
-      document.getElementById('group-html').classList.toggle('hidden', !isHtml);
-
-      const btnLink = document.getElementById('btn-type-link');
-      const btnHtml = document.getElementById('btn-type-html');
-      const activeCls = 'px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs transition-colors';
-      const idleCls = 'px-3 py-2 text-xs sm:text-sm font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors';
-      btnLink.className = isHtml ? idleCls : activeCls;
-      btnHtml.className = isHtml ? activeCls : idleCls;
-    }
-
-    function toGitHubRawUrl(url) {
-      const u = String(url || '').trim();
-      const blobMatch = u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
-      if (blobMatch) {
-        return `https://raw.githubusercontent.com/${blobMatch[1]}/${blobMatch[2]}/${blobMatch[3]}`;
-      }
-      if (/^https?:\/\/raw\.githubusercontent\.com\//i.test(u)) {
-        return u;
-      }
-      return null;
-    }
-
-    function showRunnerStatus(title, desc, isError = false) {
-      const box = document.getElementById('runner-status');
-      const iconBox = document.getElementById('runner-status-icon');
-      document.getElementById('runner-status-title').textContent = title;
-      document.getElementById('runner-status-desc').textContent = desc;
-      if (isError) {
-        iconBox.className = 'w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center';
-        iconBox.innerHTML = '<i data-lucide="alert-triangle" class="w-6 h-6"></i>';
-      } else {
-        iconBox.className = 'w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center';
-        iconBox.innerHTML = '<i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i>';
-      }
-      box.classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function hideRunnerStatus() {
-      document.getElementById('runner-status').classList.add('hidden');
-    }
-
-    async function openHtmlRunner(id) {
-      const item = state.links.find(l => l.id === id);
-      if (!item) return;
-
-      state.runnerItemId = id;
-      state.runnerFetchedHtml = '';
-      document.getElementById('runner-icon').innerHTML = renderAvatarInner(item);
-      document.getElementById('runner-title').textContent = item.title;
-      const iframe = document.getElementById('runner-iframe');
-      iframe.removeAttribute('srcdoc');
-      iframe.src = 'about:blank';
-      hideRunnerStatus();
-      document.getElementById('modal-runner').classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
-
-      // Trường hợp 1: Ứng dụng nhúng trực tiếp mã HTML
-      if (item.type === 'html') {
-        if (item.htmlCode) {
-          iframe.srcdoc = item.htmlCode;
-        } else {
-          showRunnerStatus(
-            'Chưa tải được mã HTML của bài này từ Google Sheet',
-            'File HTML này có thể dài quá giới hạn 50.000 ký tự/ô của Google Sheet nên không đồng bộ được. Thầy hãy tải file .html lên thư mục kho GitHub "home" rồi gắn bằng đường dẫn (vd: baihoc/tenfile.html) để chạy mượt cho mọi học sinh.',
-            true
-          );
-        }
-        return;
-      }
-
-      const url = String(item.path || '').trim();
-      if (!url) {
-        showRunnerStatus('Chưa có đường dẫn', 'Vui lòng vào Quản trị để cập nhật link hoặc mã HTML cho thẻ này.', true);
-        return;
-      }
-
-      // Trường hợp 2: Link Google Drive (chặn chạy HTML trực tiếp)
-      if (/drive\.google\.com/i.test(url)) {
-        showRunnerStatus(
-          'Google Drive không hỗ trợ chạy trực tiếp file HTML',
-          'Google Drive chỉ cho xem mã nguồn dạng chữ. Thầy hãy tải file lên GitHub (dán link github.com/...html vào đây sẽ tự chạy thành web!) hoặc dùng tab "⚡ Chạy trực tiếp HTML" → "Chọn file .html từ máy".',
-          true
-        );
-        return;
-      }
-
-      // Trường hợp 3: Link GitHub (blob hoặc raw) -> Tự động tải mã HTML và chạy trực tiếp!
-      const rawUrl = toGitHubRawUrl(url);
-      if (rawUrl) {
-        showRunnerStatus('Đang tải và chạy trang HTML từ GitHub...', rawUrl, false);
-        try {
-          const resp = await fetch(rawUrl);
-          if (!resp.ok) throw new Error('HTTP ' + resp.status);
-          let code = await resp.text();
-          const baseDir = rawUrl.slice(0, rawUrl.lastIndexOf('/') + 1);
-          if (!/<base\s/i.test(code)) {
-            code = code.replace(/<head[^>]*>/i, m => m + `<base href="${baseDir}">`);
-          }
-          state.runnerFetchedHtml = code;
-          hideRunnerStatus();
-          iframe.srcdoc = code;
-        } catch (err) {
-          showRunnerStatus(
-            'Không tải được file HTML từ link GitHub này',
-            'Hãy kiểm tra kho GitHub đã để chế độ Công khai (Public) và đúng đường dẫn file .html chưa, hoặc bấm "Mở tab mới" ở góc trên.',
-            true
-          );
-        }
-        return;
-      }
-
-      // Trường hợp 4: Link web (GitHub Pages, Netlify, Vercel...) hoặc đường dẫn thư mục con
-      iframe.src = url;
-    }
-
-    function closeHtmlRunner() {
-      state.runnerItemId = null;
-      state.runnerFetchedHtml = '';
-      hideRunnerStatus();
-      const iframe = document.getElementById('runner-iframe');
-      iframe.removeAttribute('srcdoc');
-      iframe.src = 'about:blank';
-      document.getElementById('modal-runner').classList.add('hidden');
-    }
-
     function openLinkModal(editId = null) {
       const modal = document.getElementById('modal-link');
       const titleEl = document.getElementById('modal-link-title');
@@ -2584,32 +2351,26 @@
       if (editId) {
         const item = state.links.find(l => l.id === editId);
         if (!item) return;
-        titleEl.textContent = 'Chỉnh sửa ứng dụng / liên kết';
+        titleEl.textContent = 'Chỉnh sửa liên kết ứng dụng';
         document.getElementById('field-id').value = item.id;
         document.getElementById('field-title').value = item.title;
         document.getElementById('field-path').value = item.path || '';
-        document.getElementById('field-html-code').value = item.htmlCode || '';
         document.getElementById('field-category').value = item.category;
         document.getElementById('field-color').value = item.color || 'blue';
         document.getElementById('field-desc').value = item.desc || '';
         document.getElementById('field-logo').value = item.logo || '';
         document.getElementById('field-icon').value = item.icon || '📄';
         document.getElementById('field-tags').value = (item.tags || []).join(', ');
-        document.getElementById('field-embed-link').checked = Boolean(item.embedLink);
         document.getElementById('field-newtab').checked = Boolean(item.newTab);
         document.getElementById('field-pinned').checked = Boolean(item.pinned);
         document.getElementById('field-hidden').checked = Boolean(item.hidden);
-        setLinkFormType(item.type === 'html' ? 'html' : 'link');
       } else {
-        titleEl.textContent = 'Thêm ứng dụng / liên kết HTML mới';
+        titleEl.textContent = 'Thêm liên kết ứng dụng mới';
         document.getElementById('field-id').value = '';
-        document.getElementById('field-html-code').value = '';
         document.getElementById('field-logo').value = '';
         document.getElementById('field-icon').value = '📄';
-        document.getElementById('field-embed-link').checked = true;
         document.getElementById('field-newtab').checked = true;
         document.getElementById('field-hidden').checked = false;
-        setLinkFormType('link');
         if (state.category !== 'all') {
           document.getElementById('field-category').value = state.category;
         }
@@ -2780,7 +2541,6 @@
           closeDeleteModal();
           closeExportModal();
           closeLoginModal();
-          closeHtmlRunner();
           closeSheetModal();
           closeSaveApplyModal();
         }
@@ -2851,9 +2611,7 @@
         const action = btn.getAttribute('data-action');
         const id = btn.getAttribute('data-id');
 
-        if (action === 'run') {
-          openHtmlRunner(id);
-        } else if (action === 'copy') {
+        if (action === 'copy') {
           const path = btn.getAttribute('data-path');
           copyText(path, `Đã sao chép: ${path}`);
         } else if (action === 'toggle-hide') {
@@ -2891,49 +2649,12 @@
       document.getElementById('field-logo').addEventListener('input', updateLogoPreview);
       document.getElementById('field-icon').addEventListener('input', updateLogoPreview);
 
-      // Form Type Switcher & Local HTML File Picker
-      document.getElementById('btn-type-link').addEventListener('click', () => setLinkFormType('link'));
-      document.getElementById('btn-type-html').addEventListener('click', () => setLinkFormType('html'));
-      document.getElementById('field-html-file').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const code = String(reader.result || '');
-          document.getElementById('field-html-code').value = code;
-          const titleInput = document.getElementById('field-title');
-          if (!titleInput.value.trim()) {
-            titleInput.value = file.name.replace(/\.html?$/i, '');
-          }
-          showToast(`Đã nạp file ${file.name} (${Math.max(1, Math.round(code.length / 1024))} KB)`);
-        };
-        reader.readAsText(file, 'utf-8');
-        e.target.value = '';
-      });
-
-      // Runner Modal Events
-      document.getElementById('btn-runner-close').addEventListener('click', closeHtmlRunner);
-      document.getElementById('btn-runner-newtab').addEventListener('click', () => {
-        const item = state.links.find(l => l.id === state.runnerItemId);
-        if (!item) return;
-        const htmlToOpen = (item.type === 'html' && item.htmlCode) ? item.htmlCode : state.runnerFetchedHtml;
-        if (htmlToOpen) {
-          const blob = new Blob([htmlToOpen], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          window.open(url, '_blank', 'noopener,noreferrer');
-        } else if (item.path) {
-          window.open(item.path, '_blank', 'noopener,noreferrer');
-        }
-      });
-
       // Form Submit
       document.getElementById('form-link').addEventListener('submit', (e) => {
         e.preventDefault();
         const id = document.getElementById('field-id').value.trim();
-        const type = document.getElementById('field-type').value === 'html' ? 'html' : 'link';
         const title = document.getElementById('field-title').value.trim();
         const path = document.getElementById('field-path').value.trim();
-        const htmlCode = document.getElementById('field-html-code').value;
         const category = document.getElementById('field-category').value.trim() || 'Khác';
         const color = document.getElementById('field-color').value;
         const desc = document.getElementById('field-desc').value.trim();
@@ -2941,37 +2662,27 @@
         const icon = document.getElementById('field-icon').value.trim() || '📄';
         const tagsRaw = document.getElementById('field-tags').value;
         const tags = tagsRaw.split(',').map(t => t.trim()).filter(Boolean);
-        const embedLink = document.getElementById('field-embed-link').checked;
         const newTab = document.getElementById('field-newtab').checked;
         const pinned = document.getElementById('field-pinned').checked;
         const hidden = document.getElementById('field-hidden').checked;
 
-        if (!title) return;
-        if (type === 'link' && !path) {
-          showToast('Vui lòng nhập đường dẫn file hoặc URL.', 'error');
+        if (!title || !path) {
+          showToast('Vui lòng nhập đầy đủ Tên hiển thị và Đường dẫn.', 'error');
           return;
-        }
-        if (type === 'html' && !htmlCode.trim()) {
-          showToast('Vui lòng chọn file .html hoặc dán mã HTML.', 'error');
-          return;
-        }
-        if (type === 'html' && htmlCode.length > 48000 && state.scriptUrl) {
-          showToast('Cảnh báo: Mã HTML dài quá 48.000 ký tự sẽ vượt giới hạn ô Google Sheet — nên upload file lên GitHub và gắn link!', 'error');
         }
 
         const record = {
           id: id || ('link-' + Date.now()),
-          type,
+          type: 'link',
           title,
-          path: type === 'html' ? 'html-nhung-truc-tiep' : path,
-          htmlCode: type === 'html' ? htmlCode : '',
-          embedLink: type === 'link' ? embedLink : false,
+          path,
+          logo,
           category,
           color,
           desc,
-          logo,
           icon,
           tags,
+          embedLink: false,
           newTab,
           pinned,
           hidden
@@ -2980,10 +2691,10 @@
         if (id) {
           const idx = state.links.findIndex(l => l.id === id);
           if (idx !== -1) state.links[idx] = record;
-          showToast('Đã cập nhật ứng dụng!');
+          showToast('Đã cập nhật liên kết!');
         } else {
           state.links.push(record);
-          showToast(type === 'html' ? 'Đã thêm ứng dụng chạy trực tiếp HTML!' : 'Đã thêm liên kết mới!');
+          showToast('Đã thêm liên kết mới!');
         }
 
         saveLinks();
