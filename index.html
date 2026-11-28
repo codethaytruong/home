@@ -601,10 +601,14 @@
               alt="Logo Code Thầy Trường"
               class="w-full h-full object-cover scale-105 rounded-full">
           </div>
-          <div class="space-y-1">
-            <h2 class="font-mono text-[13px] sm:text-xl md:text-3xl lg:text-[42px] font-extrabold tracking-tight leading-tight whitespace-nowrap drop-shadow-sm">
-              <span class="text-cyan-400">&lt;</span><span class="text-sky-300">Code</span><span class="text-white"> Thầy Trường</span><span class="text-emerald-400">/&gt;</span><span class="code-cursor text-cyan-300 ml-0.5">_</span>
+          <div class="space-y-1.5 sm:space-y-2">
+            <h2 class="font-mono text-[13px] sm:text-xl md:text-3xl lg:text-[42px] font-extrabold tracking-tight leading-tight whitespace-nowrap drop-shadow-sm min-h-[1.25em] flex items-center justify-center md:justify-start">
+              <span id="typed-brand-code"><span class="text-cyan-400">&lt;</span><span class="text-sky-300">Code</span><span class="text-white"> Thầy Trường</span><span class="text-emerald-400">/&gt;</span></span><span id="cursor-brand" class="code-cursor text-cyan-300 ml-0.5">_</span>
             </h2>
+            <a href="tel:0977475735" title="Gọi điện: 0977475735"
+              class="inline-flex items-center font-mono text-[11px] sm:text-sm md:text-lg lg:text-xl font-bold tracking-wide text-slate-200 hover:opacity-90 transition-opacity whitespace-nowrap min-h-[1.4em]">
+              <span id="typed-tel-code"><span class="text-purple-400">tel</span><span class="text-slate-400"> = </span><span class="text-amber-300">"0977475735"</span></span><span id="cursor-tel" class="hidden code-cursor text-amber-300 ml-0.5">|</span>
+            </a>
           </div>
         </div>
 
@@ -3104,6 +3108,101 @@
           }
         });
         setInterval(playRandomLogoAnim, 5000);
+      }
+
+      // Live-coding sequential 2-line syntax-highlighted typewriter: <Code Thầy Trường/> then tel = "0977475735"
+      const brandEl = document.getElementById('typed-brand-code');
+      const telCodeEl = document.getElementById('typed-tel-code');
+      const cursorBrand = document.getElementById('cursor-brand');
+      const cursorTel = document.getElementById('cursor-tel');
+      if (brandEl && telCodeEl) {
+        const line1Tokens = [
+          { text: '<', cls: 'text-cyan-400' },
+          { text: 'Code', cls: 'text-sky-300' },
+          { text: ' Thầy Trường', cls: 'text-white' },
+          { text: '/>', cls: 'text-emerald-400' }
+        ];
+        const line2Tokens = [
+          { text: 'tel', cls: 'text-purple-400' },
+          { text: ' = ', cls: 'text-slate-400' },
+          { text: '"0977475735"', cls: 'text-amber-300' }
+        ];
+
+        function tokenTotalLen(tokens) {
+          return tokens.reduce((sum, t) => sum + t.text.length, 0);
+        }
+
+        function renderTokensSlice(tokens, count) {
+          let rem = count;
+          let out = '';
+          for (const t of tokens) {
+            if (rem <= 0) break;
+            const part = t.text.slice(0, rem);
+            rem -= part.length;
+            out += `<span class="${t.cls}">${escapeHtml(part)}</span>`;
+          }
+          return out;
+        }
+
+        const len1 = tokenTotalLen(line1Tokens);
+        const len2 = tokenTotalLen(line2Tokens);
+        let c1 = 0, c2 = 0;
+        // phases: 'type1' -> 'type2' -> 'hold' -> 'del2' -> 'del1'
+        let phase = 'type1';
+
+        function setActiveCursor(which) {
+          if (cursorBrand) cursorBrand.classList.toggle('hidden', which !== 1);
+          if (cursorTel) cursorTel.classList.toggle('hidden', which !== 2);
+        }
+
+        function stepCodeTypewriter() {
+          if (phase === 'type1') {
+            setActiveCursor(1);
+            c1++;
+            brandEl.innerHTML = renderTokensSlice(line1Tokens, c1);
+            if (c1 >= len1) {
+              phase = 'type2';
+              setTimeout(stepCodeTypewriter, 280);
+            } else {
+              setTimeout(stepCodeTypewriter, 105);
+            }
+          } else if (phase === 'type2') {
+            setActiveCursor(2);
+            c2++;
+            telCodeEl.innerHTML = renderTokensSlice(line2Tokens, c2);
+            if (c2 >= len2) {
+              phase = 'del2';
+              setTimeout(stepCodeTypewriter, 3600);
+            } else {
+              setTimeout(stepCodeTypewriter, 110);
+            }
+          } else if (phase === 'del2') {
+            setActiveCursor(2);
+            c2--;
+            telCodeEl.innerHTML = renderTokensSlice(line2Tokens, c2);
+            if (c2 <= 0) {
+              phase = 'del1';
+              setTimeout(stepCodeTypewriter, 200);
+            } else {
+              setTimeout(stepCodeTypewriter, 55);
+            }
+          } else if (phase === 'del1') {
+            setActiveCursor(1);
+            c1--;
+            brandEl.innerHTML = renderTokensSlice(line1Tokens, c1);
+            if (c1 <= 0) {
+              phase = 'type1';
+              setTimeout(stepCodeTypewriter, 500);
+            } else {
+              setTimeout(stepCodeTypewriter, 50);
+            }
+          }
+        }
+
+        brandEl.innerHTML = '';
+        telCodeEl.innerHTML = '';
+        setActiveCursor(1);
+        setTimeout(stepCodeTypewriter, 350);
       }
     }
   </script>
