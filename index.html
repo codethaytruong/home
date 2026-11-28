@@ -2198,7 +2198,7 @@
     // SIMPLE, CLEAN USER CARD (Entire card is clickable!)
     function renderUserCard(item) {
       const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
-      const isDirectHtml = (item.type === 'html' && Boolean(item.htmlCode)) || Boolean(item.embedLink);
+      const isDirectHtml = item.type === 'html' || Boolean(item.embedLink);
       const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
       const cardInner = `
           <div class="h-1.5 w-full bg-gradient-to-r ${theme.bar}"></div>
@@ -2314,7 +2314,7 @@
             </div>
 
             <div class="flex justify-end pt-1 mt-auto">
-              ${(item.type === 'html' && item.htmlCode) || item.embedLink
+              ${item.type === 'html' || item.embedLink
                 ? `<button type="button" data-action="run" data-id="${escapeHtml(item.id)}"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}">
                     <span>Chạy trực tiếp</span>
@@ -2387,7 +2387,7 @@
               class="p-2 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
-            ${(item.type === 'html' && item.htmlCode) || item.embedLink
+            ${item.type === 'html' || item.embedLink
               ? `<button type="button" data-action="run" data-id="${escapeHtml(item.id)}"
                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}">
                   <span>Chạy</span>
@@ -2506,9 +2506,17 @@
       document.getElementById('modal-runner').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
 
-      // Trường hợp 1: Đã nhúng sẵn mã HTML
-      if (item.type === 'html' && item.htmlCode) {
-        iframe.srcdoc = item.htmlCode;
+      // Trường hợp 1: Ứng dụng nhúng trực tiếp mã HTML
+      if (item.type === 'html') {
+        if (item.htmlCode) {
+          iframe.srcdoc = item.htmlCode;
+        } else {
+          showRunnerStatus(
+            'Chưa tải được mã HTML của bài này từ Google Sheet',
+            'File HTML này có thể dài quá giới hạn 50.000 ký tự/ô của Google Sheet nên không đồng bộ được. Thầy hãy tải file .html lên thư mục kho GitHub "home" rồi gắn bằng đường dẫn (vd: baihoc/tenfile.html) để chạy mượt cho mọi học sinh.',
+            true
+          );
+        }
         return;
       }
 
@@ -2946,6 +2954,9 @@
         if (type === 'html' && !htmlCode.trim()) {
           showToast('Vui lòng chọn file .html hoặc dán mã HTML.', 'error');
           return;
+        }
+        if (type === 'html' && htmlCode.length > 48000 && state.scriptUrl) {
+          showToast('Cảnh báo: Mã HTML dài quá 48.000 ký tự sẽ vượt giới hạn ô Google Sheet — nên upload file lên GitHub và gắn link!', 'error');
         }
 
         const record = {
