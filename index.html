@@ -381,6 +381,31 @@
 
         <!-- Minimal Right Controls -->
         <div class="flex items-center gap-2 shrink-0">
+          <!-- Dropdown: Ứng dụng khác (các mục không hiện ở màn hình chủ) -->
+          <div id="header-more-wrap" class="relative hidden">
+            <button id="btn-more-apps" type="button" aria-expanded="false" aria-haspopup="true"
+              title="Mở danh sách các ứng dụng khác"
+              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/90 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors shadow-xs">
+              <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+              <span class="hidden sm:inline">Ứng dụng khác</span>
+              <span class="sm:hidden">Khác</span>
+              <span id="more-apps-count" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-indigo-600 text-white leading-none">0</span>
+              <i id="more-apps-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+            </button>
+
+            <div id="more-apps-menu" role="menu"
+              class="hidden absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-96 max-h-[72vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 shadow-2xl z-50">
+              <div class="sticky top-0 z-10 px-4 py-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-sm font-bold text-slate-900 dark:text-white">Ứng dụng khác</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Các học liệu &amp; công cụ bổ trợ</p>
+                </div>
+                <span id="more-apps-header-badge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">0 mục</span>
+              </div>
+              <div id="more-apps-list" class="p-2 space-y-1"></div>
+            </div>
+          </div>
+
           <button id="btn-mode-toggle" type="button" title="Đăng xuất khỏi chế độ Quản trị"
             class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors">
             <i id="icon-mode" data-lucide="log-out" class="w-4 h-4"></i>
@@ -391,6 +416,12 @@
             class="hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
             <i id="icon-bgm" data-lucide="music" class="w-4 h-4"></i>
             <span id="label-bgm" class="hidden sm:inline text-xs font-medium max-w-[110px] truncate">Nhạc nền</span>
+          </button>
+
+          <button id="btn-mobile-view" type="button" title="Chuyển sang Chế độ Mobile (lưới 2x3 ô vuông)"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+            <i id="icon-mobile-view" data-lucide="smartphone" class="w-4 h-4 shrink-0"></i>
+            <span id="label-mobile-view" class="hidden sm:inline">Mobile</span>
           </button>
 
           <button id="btn-theme-toggle" type="button" title="Đổi giao diện Sáng / Tối"
@@ -430,6 +461,12 @@
           class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-amber-300/80 dark:border-amber-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-amber-100/60 dark:hover:bg-slate-800 transition-colors">
           <i data-lucide="book-open" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
           <span>Hướng dẫn</span>
+        </button>
+
+        <button id="btn-kho-open" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-indigo-300/80 dark:border-indigo-800 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="folder-kanban" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+          <span>Quản lý Kho</span>
         </button>
 
         <button id="btn-bgm-open" type="button"
@@ -709,7 +746,7 @@
     </div>
   </section>
 
-  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 space-y-6">
+  <main id="desktop-main" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 space-y-6">
 
     <!-- Admin Stats Strip (Only in Admin Mode) -->
     <section id="admin-stats" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
@@ -777,7 +814,7 @@
     <!-- Category Pills & Compact Search Bar -->
     <section class="space-y-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div id="category-tabs" class="flex items-center justify-start gap-2 overflow-x-auto pb-1 scrollbar-thin">
+        <div id="category-tabs" class="relative z-20 flex flex-wrap items-center justify-start gap-2">
           <!-- Rendered dynamically -->
         </div>
 
@@ -818,6 +855,12 @@
             class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
             <i data-lucide="eye-off" class="w-4 h-4"></i>
             <span>Đang ẩn</span>
+          </button>
+
+          <button id="btn-filter-menu" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="panel-top" class="w-4 h-4"></i>
+            <span>Menu trên</span>
           </button>
         </div>
 
@@ -872,6 +915,75 @@
     </section>
 
   </main>
+
+  <!-- Mobile View Mode: 2x3 Square Grid for Main Apps + Collapsible Drawer for Secondary Apps -->
+  <section id="mobile-view-shell" class="hidden relative z-10 flex-1 w-full max-w-[430px] mx-auto px-3.5 py-4 sm:py-6 space-y-4">
+    <!-- Compact Mobile Header Bar -->
+    <div class="flex items-center justify-between gap-2 px-1">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600 text-white shadow-xs shrink-0">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+        </span>
+        <div class="min-w-0">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white leading-tight truncate">Ứng dụng chính</h2>
+          <p id="mobile-main-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">Chế độ Mobile · Lưới 2×3</p>
+        </div>
+      </div>
+      <button id="btn-mobile-exit" type="button"
+        class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0">
+        <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+        <span>Bản đầy đủ</span>
+      </button>
+    </div>
+
+    <!-- Main Apps 2x3 Square Grid -->
+    <div id="mobile-main-grid" class="grid grid-cols-2 gap-3.5">
+      <!-- 2x3 square app tiles rendered dynamically -->
+    </div>
+
+    <!-- Mobile 2x3 Pagination (only shown if > 6 main apps) -->
+    <div id="mobile-pager" class="hidden flex items-center justify-between gap-2 px-1">
+      <button id="btn-mobile-prev" type="button"
+        class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        <span>Trước</span>
+      </button>
+      <span id="mobile-page-info" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Trang 1 / 1</span>
+      <button id="btn-mobile-next" type="button"
+        class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+        <span>Sau</span>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Empty state when no main apps -->
+    <div id="mobile-main-empty" class="hidden rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
+      Chưa có ứng dụng nào được chọn hiện ở màn hình chính.
+    </div>
+
+    <!-- Collapsible Drawer for Secondary Apps (showOnHome === false, !hidden) -->
+    <div id="mobile-more-drawer" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+      <button id="btn-mobile-more-toggle" type="button" aria-expanded="false"
+        class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+          </span>
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Ứng dụng phụ</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">Bấm để mở ngăn xổ xuống</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="mobile-more-count" class="px-2 py-0.5 text-xs font-bold rounded-full bg-indigo-600 text-white leading-none">0</span>
+          <i id="mobile-more-chevron" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+        </div>
+      </button>
+      <div id="mobile-more-list" class="hidden border-t border-slate-100 dark:border-slate-800 p-2 space-y-1 bg-slate-50/60 dark:bg-slate-950/40">
+        <!-- Secondary apps rendered dynamically -->
+      </div>
+    </div>
+  </section>
 
   <!-- Minimal Footer -->
   <footer class="mt-10 border-t border-slate-200/80 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
@@ -939,6 +1051,16 @@
         </div>
 
         <div>
+          <label for="field-kho" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+            Thuộc Kho (tùy chọn)
+          </label>
+          <select id="field-kho"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="">— Không thuộc kho nào —</option>
+          </select>
+        </div>
+
+        <div>
           <label for="field-desc" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Mô tả ngắn
           </label>
@@ -981,7 +1103,11 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1">
+          <label class="inline-flex items-center gap-2 text-sm font-medium text-indigo-700 dark:text-indigo-300 cursor-pointer">
+            <input id="field-show-home" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
+            <span>Hiện ở màn hình chủ</span>
+          </label>
           <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
             <input id="field-newtab" type="checkbox" checked class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
             <span>Mở trong tab mới</span>
@@ -1007,6 +1133,56 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal: Quản lý Kho tự đặt tên (Admin) -->
+  <div id="modal-kho" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Quản lý Kho ứng dụng</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Tự đặt tên các kho hiển thị trên thanh điều hướng</p>
+          </div>
+        </div>
+        <button id="btn-kho-close" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
+        <!-- Form tạo kho mới -->
+        <form id="form-kho-add" class="flex items-center gap-2">
+          <input id="kho-new-icon" type="text" value="📦" maxlength="4" title="Biểu tượng emoji"
+            class="w-14 px-2 py-2.5 text-center text-base rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <input id="kho-new-name" type="text" required placeholder="Nhập tên kho mới (VD: Kho Ôn Thi 12)..."
+            class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <button type="submit"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs shrink-0 transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Thêm</span>
+          </button>
+        </form>
+
+        <!-- Danh sách các kho hiện có -->
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Danh sách kho của thầy</p>
+          <div id="kho-manage-list" class="space-y-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40">
+        <button id="btn-kho-done" type="button"
+          class="px-5 py-2 text-sm font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-xs">
+          Xong
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1413,6 +1589,7 @@
       },
       {
         id: 'toan11-sbt-03',
+        kho: 'kho-hoc-lieu',
         title: 'Bài tập SBT Toán 11 — Bài 03',
         path: 'toan11/sbt/SBT_11_03.html',
         category: 'Toán 11',
@@ -1421,7 +1598,8 @@
         color: 'blue',
         tags: ['SBT', 'Lớp 11', 'Mô phỏng'],
         newTab: true,
-        pinned: false
+        pinned: false,
+        showOnHome: false
       },
       {
         id: 'steam-phepbienhinh',
@@ -1461,6 +1639,7 @@
       },
       {
         id: 'congcu-quayso',
+        kho: 'kho-cong-cu',
         title: 'Vòng Quay Gọi Tên Lớp Học',
         path: 'congcu/vong-quay-goi-ten.html',
         category: 'Ngoại ngữ & Công cụ',
@@ -1469,7 +1648,8 @@
         color: 'emerald',
         tags: ['Tiện ích', 'Lớp học', 'Mẫu'],
         newTab: true,
-        pinned: false
+        pinned: false,
+        showOnHome: false
       }
     ];
     // __LINKS_CONFIG_END__
@@ -1501,6 +1681,13 @@
     // __THEME_CONFIG_START__
     const CHU_DE_MAC_DINH = 'default';
     // __THEME_CONFIG_END__
+
+    // __KHO_CONFIG_START__
+    const DANH_SACH_KHO = [
+      { id: 'kho-hoc-lieu', name: 'Kho Học Liệu', icon: '📚' },
+      { id: 'kho-cong-cu', name: 'Kho Công Cụ', icon: '🧰' }
+    ];
+    // __KHO_CONFIG_END__
 
     // __BGM_CONFIG_START__
     const NHAC_NEN_MAC_DINH = { enabled: false, loop: true, volume: 0.5, title: '', url: '' };
@@ -1581,6 +1768,8 @@
 
     const STORAGE_KEY = 'code_thay_truong_links_v1';
     const THEME_KEY = 'code_thay_truong_theme_v1';
+    const MOBILE_VIEW_KEY = 'ctt_mobile_view_v1';
+    const KHO_STORAGE_KEY = 'ctt_khos_v1';
     const EVENT_THEME_KEY = 'code_thay_truong_event_theme_v1';
     const SESSION_KEY = 'code_thay_truong_admin_session_v1';
     const SHEET_URL_KEY = 'code_thay_truong_sheet_url_v1';
@@ -1637,9 +1826,15 @@
       links: [],
       search: '',
       category: 'all',
+      khos: [],
+      activeKho: 'home',
       folder: 'all',
       onlyPinned: false,
       onlyHidden: false,
+      onlyMenu: false,
+      mobileView: false,
+      mobilePage: 0,
+      mobileDrawerOpen: false,
       eventTheme: CHU_DE_MAC_DINH,
       sheetUrl: GOOGLE_SHEET_URL_MAC_DINH,
       scriptUrl: APPS_SCRIPT_URL_MAC_DINH,
@@ -1669,6 +1864,28 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.links));
       } catch (e) { /* ignore storage errors */ }
+    }
+
+    function loadKhos() {
+      try {
+        const raw = localStorage.getItem(KHO_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) { /* ignore */ }
+      return DANH_SACH_KHO.map(k => ({ ...k }));
+    }
+
+    function saveKhos() {
+      try {
+        localStorage.setItem(KHO_STORAGE_KEY, JSON.stringify(state.khos));
+      } catch (e) { /* ignore */ }
+    }
+
+    function getKhoById(khoId) {
+      if (!khoId) return null;
+      return state.khos.find(k => k.id === khoId) || null;
     }
 
     function loadTheme() {
@@ -1760,7 +1977,7 @@
       }
     }
 
-    const APPS_SCRIPT_TEMPLATE = "const ADMIN_PASSWORD = 'codethaytruong';\nconst SHEET_LINKS = 'Danh_Sach_HTML';\nconst SHEET_CONFIG = 'Cau_Hinh';\nconst HEADERS = ['id','type','title','path','logo','category','desc','icon','color','tags','embedLink','newTab','pinned','hidden','htmlCode'];\n\nfunction doGet(e) {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  const shLinks = ss.getSheetByName(SHEET_LINKS);\n  const shCfg = ss.getSheetByName(SHEET_CONFIG);\n  const links = [];\n  if (shLinks && shLinks.getLastRow() >= 2) {\n    const data = shLinks.getDataRange().getValues();\n    const hdr = data[0].map(h => String(h || '').trim().toLowerCase());\n    const col = (row, name) => {\n      const i = hdr.indexOf(name.toLowerCase());\n      return i !== -1 ? row[i] : '';\n    };\n    const toBool = (v, def) => {\n      if (typeof v === 'boolean') return v;\n      const s = String(v || '').trim().toLowerCase();\n      if (s === 'true' || s === '1' || s === 'yes') return true;\n      if (s === 'false' || s === '0' || s === 'no') return false;\n      return def;\n    };\n    for (let r = 1; r < data.length; r++) {\n      const row = data[r];\n      const title = String(col(row, 'title') || '').trim();\n      const path = String(col(row, 'path') || '').trim();\n      if (!title && !path) continue;\n      const htmlCode = String(col(row, 'htmlCode') || '');\n      const typeVal = htmlCode ? 'html' : (String(col(row, 'type') || '').trim() === 'html' ? 'html' : 'link');\n      const tagsRaw = String(col(row, 'tags') || '');\n      links.push({\n        id: String(col(row, 'id') || ('row-' + r)),\n        type: typeVal,\n        title: title || 'Chua dat ten',\n        path: path,\n        logo: String(col(row, 'logo') || '').trim(),\n        category: String(col(row, 'category') || 'Khac').trim(),\n        desc: String(col(row, 'desc') || '').trim(),\n        icon: String(col(row, 'icon') || '📄').trim(),\n        color: String(col(row, 'color') || 'blue').trim(),\n        tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [],\n        embedLink: toBool(col(row, 'embedLink'), true),\n        newTab: toBool(col(row, 'newTab'), true),\n        pinned: toBool(col(row, 'pinned'), false),\n        hidden: toBool(col(row, 'hidden'), false),\n        htmlCode: htmlCode\n      });\n    }\n  }\n  let eventTheme = 'default';\n  if (shCfg && shCfg.getLastRow() >= 2) {\n    const cfgData = shCfg.getDataRange().getValues();\n    for (let i = 1; i < cfgData.length; i++) {\n      if (String(cfgData[i][0]).trim() === 'eventTheme') {\n        eventTheme = String(cfgData[i][1] || 'default').trim();\n      }\n    }\n  }\n  return ContentService\n    .createTextOutput(JSON.stringify({ ok: true, links: links, eventTheme: eventTheme }))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doPost(e) {\n  try {\n    const payload = JSON.parse(e.postData.contents || '{}');\n    if (payload.password !== ADMIN_PASSWORD) {\n      return ContentService\n        .createTextOutput(JSON.stringify({ ok: false, error: 'Sai mat khau quan tri' }))\n        .setMimeType(ContentService.MimeType.JSON);\n    }\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    let shLinks = ss.getSheetByName(SHEET_LINKS);\n    if (!shLinks) shLinks = ss.insertSheet(SHEET_LINKS);\n    const links = Array.isArray(payload.links) ? payload.links : [];\n    const rows = [HEADERS];\n    links.forEach(item => {\n      rows.push([\n        item.id || '',\n        item.type || 'link',\n        item.title || '',\n        item.path || '',\n        item.logo || '',\n        item.category || 'Khac',\n        item.desc || '',\n        item.icon || '📄',\n        item.color || 'blue',\n        Array.isArray(item.tags) ? item.tags.join(', ') : '',\n        Boolean(item.embedLink),\n        item.newTab !== false,\n        Boolean(item.pinned),\n        Boolean(item.hidden),\n        item.htmlCode || ''\n      ]);\n    });\n    shLinks.clearContents();\n    shLinks.getRange(1, 1, rows.length, HEADERS.length).setValues(rows);\n\n    let shCfg = ss.getSheetByName(SHEET_CONFIG);\n    if (!shCfg) shCfg = ss.insertSheet(SHEET_CONFIG);\n    const themeVal = String(payload.eventTheme || 'default');\n    shCfg.clearContents();\n    shCfg.getRange(1, 1, 2, 3).setValues([\n      ['key', 'value', 'ghi_chu'],\n      ['eventTheme', themeVal, 'default, tet, khaigiang, nhagiao, festival, noel, muathi']\n    ]);\n\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: true, count: links.length, eventTheme: themeVal }))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}";
+    const APPS_SCRIPT_TEMPLATE = "const ADMIN_PASSWORD = 'codethaytruong';\nconst SHEET_LINKS = 'Danh_Sach_HTML';\nconst SHEET_CONFIG = 'Cau_Hinh';\nconst HEADERS = ['id','type','title','path','logo','category','kho','desc','icon','color','tags','embedLink','newTab','pinned','hidden','showOnHome','htmlCode'];\n\nfunction doGet(e) {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  const shLinks = ss.getSheetByName(SHEET_LINKS);\n  const shCfg = ss.getSheetByName(SHEET_CONFIG);\n  const links = [];\n  if (shLinks && shLinks.getLastRow() >= 2) {\n    const data = shLinks.getDataRange().getValues();\n    const hdr = data[0].map(h => String(h || '').trim().toLowerCase());\n    const col = (row, name) => {\n      const i = hdr.indexOf(name.toLowerCase());\n      return i !== -1 ? row[i] : '';\n    };\n    const toBool = (v, def) => {\n      if (typeof v === 'boolean') return v;\n      const s = String(v || '').trim().toLowerCase();\n      if (s === 'true' || s === '1' || s === 'yes') return true;\n      if (s === 'false' || s === '0' || s === 'no') return false;\n      return def;\n    };\n    for (let r = 1; r < data.length; r++) {\n      const row = data[r];\n      const title = String(col(row, 'title') || '').trim();\n      const path = String(col(row, 'path') || '').trim();\n      if (!title && !path) continue;\n      const htmlCode = String(col(row, 'htmlCode') || '');\n      const typeVal = htmlCode ? 'html' : (String(col(row, 'type') || '').trim() === 'html' ? 'html' : 'link');\n      const tagsRaw = String(col(row, 'tags') || '');\n      links.push({\n        id: String(col(row, 'id') || ('row-' + r)),\n        type: typeVal,\n        title: title || 'Chua dat ten',\n        path: path,\n        logo: String(col(row, 'logo') || '').trim(),\n        category: String(col(row, 'category') || 'Khac').trim(),\n        kho: String(col(row, 'kho') || '').trim(),\n        desc: String(col(row, 'desc') || '').trim(),\n        icon: String(col(row, 'icon') || '📄').trim(),\n        color: String(col(row, 'color') || 'blue').trim(),\n        tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [],\n        embedLink: toBool(col(row, 'embedLink'), true),\n        newTab: toBool(col(row, 'newTab'), true),\n        pinned: toBool(col(row, 'pinned'), false),\n        hidden: toBool(col(row, 'hidden'), false),\n        showOnHome: toBool(col(row, 'showOnHome'), true),\n        htmlCode: htmlCode\n      });\n    }\n  }\n  let eventTheme = 'default';\n  if (shCfg && shCfg.getLastRow() >= 2) {\n    const cfgData = shCfg.getDataRange().getValues();\n    for (let i = 1; i < cfgData.length; i++) {\n      if (String(cfgData[i][0]).trim() === 'eventTheme') {\n        eventTheme = String(cfgData[i][1] || 'default').trim();\n      }\n    }\n  }\n  return ContentService\n    .createTextOutput(JSON.stringify({ ok: true, links: links, eventTheme: eventTheme }))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doPost(e) {\n  try {\n    const payload = JSON.parse(e.postData.contents || '{}');\n    if (payload.password !== ADMIN_PASSWORD) {\n      return ContentService\n        .createTextOutput(JSON.stringify({ ok: false, error: 'Sai mat khau quan tri' }))\n        .setMimeType(ContentService.MimeType.JSON);\n    }\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    let shLinks = ss.getSheetByName(SHEET_LINKS);\n    if (!shLinks) shLinks = ss.insertSheet(SHEET_LINKS);\n    const links = Array.isArray(payload.links) ? payload.links : [];\n    const rows = [HEADERS];\n    links.forEach(item => {\n      rows.push([\n        item.id || '',\n        item.type || 'link',\n        item.title || '',\n        item.path || '',\n        item.logo || '',\n        item.category || 'Khac',\n        item.kho || '',\n        item.desc || '',\n        item.icon || '📄',\n        item.color || 'blue',\n        Array.isArray(item.tags) ? item.tags.join(', ') : '',\n        Boolean(item.embedLink),\n        item.newTab !== false,\n        Boolean(item.pinned),\n        Boolean(item.hidden),\n        item.showOnHome !== false,\n        item.htmlCode || ''\n      ]);\n    });\n    shLinks.clearContents();\n    shLinks.getRange(1, 1, rows.length, HEADERS.length).setValues(rows);\n\n    let shCfg = ss.getSheetByName(SHEET_CONFIG);\n    if (!shCfg) shCfg = ss.insertSheet(SHEET_CONFIG);\n    const themeVal = String(payload.eventTheme || 'default');\n    shCfg.clearContents();\n    shCfg.getRange(1, 1, 2, 3).setValues([\n      ['key', 'value', 'ghi_chu'],\n      ['eventTheme', themeVal, 'default, tet, khaigiang, nhagiao, festival, noel, muathi']\n    ]);\n\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: true, count: links.length, eventTheme: themeVal }))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}";
 
     function loadScriptUrl() {
       if (APPS_SCRIPT_URL_MAC_DINH) return APPS_SCRIPT_URL_MAC_DINH;
@@ -2243,6 +2460,7 @@
             path: pathVal,
             htmlCode: htmlCode,
             category: getCol(r, 'category') || 'Khác',
+            kho: getCol(r, 'kho') || '',
             desc: getCol(r, 'desc'),
             logo: getCol(r, 'logo'),
             icon: getCol(r, 'icon') || '📄',
@@ -2251,7 +2469,8 @@
             embedLink: parseBool(getCol(r, 'embedlink'), true),
             newTab: parseBool(getCol(r, 'newtab'), true),
             pinned: parseBool(getCol(r, 'pinned'), false),
-            hidden: parseBool(getCol(r, 'hidden'), false)
+            hidden: parseBool(getCol(r, 'hidden'), false),
+            showOnHome: parseBool(getCol(r, 'showonhome'), true)
           });
         }
 
@@ -2414,13 +2633,34 @@
     }
 
     // Derived Data & Filtering
+    function isOnHome(item) {
+      return item && item.showOnHome !== false;
+    }
+
+    function getHomePool() {
+      return state.isAdmin
+        ? state.links
+        : state.links.filter(item => !item.hidden && isOnHome(item));
+    }
+
+    function getMenuPool() {
+      return state.links
+        .filter(item => !item.hidden && !isOnHome(item))
+        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+    }
+
     function getVisiblePool() {
-      return state.isAdmin ? state.links : state.links.filter(item => !item.hidden);
+      if (state.isAdmin) return state.links;
+      // Khi học sinh gõ tìm kiếm, tìm cả các ứng dụng nằm trong Menu trên
+      if (state.search.trim() !== '') {
+        return state.links.filter(item => !item.hidden);
+      }
+      return getHomePool();
     }
 
     function getCategories() {
       const counts = {};
-      getVisiblePool().forEach(item => {
+      getHomePool().forEach(item => {
         const cat = (item.category || 'Khác').trim();
         counts[cat] = (counts[cat] || 0) + 1;
       });
@@ -2438,11 +2678,21 @@
 
     function getFilteredLinks() {
       const q = state.search.trim().toLowerCase();
-      let list = getVisiblePool().filter(item => {
-        if (state.category !== 'all' && item.category !== state.category) return false;
+      let basePool;
+      if (state.isAdmin) {
+        basePool = state.links;
+      } else {
+        // Khi tìm kiếm: tìm trên tất cả mục không ẩn; bình thường luôn giữ nguyên các ứng dụng chính ở màn hình chủ
+        basePool = q
+          ? state.links.filter(item => !item.hidden)
+          : state.links.filter(item => !item.hidden && isOnHome(item));
+      }
+
+      let list = basePool.filter(item => {
         if (state.isAdmin && state.folder !== 'all' && extractTopFolder(item.path, item.type) !== state.folder) return false;
         if (state.isAdmin && state.onlyPinned && !item.pinned) return false;
         if (state.isAdmin && state.onlyHidden && !item.hidden) return false;
+        if (state.isAdmin && state.onlyMenu && isOnHome(item)) return false;
         if (q) {
           const hay = [
             item.title,
@@ -2512,39 +2762,135 @@
       if (hiddenEl) hiddenEl.textContent = hiddenCount;
     }
 
+    function closeAllKhoDropdowns() {
+      document.querySelectorAll('.kho-dropdown-menu').forEach(m => m.classList.add('hidden'));
+      document.querySelectorAll('.kho-dropdown-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      document.querySelectorAll('.kho-dropdown-chev').forEach(c => c.classList.remove('rotate-180'));
+    }
+
     function renderCategoryTabs() {
       const container = document.getElementById('category-tabs');
-      const catCounts = getCategories();
-      const categories = Object.keys(catCounts);
 
-      if (state.category !== 'all' && !catCounts[state.category]) {
-        state.category = 'all';
+      // Giữ danh sách gợi ý danh mục cho form Admin
+      const datalist = document.getElementById('category-suggestions');
+      if (datalist) {
+        const allCats = [...new Set(state.links.map(i => (i.category || 'Khác').trim()))];
+        datalist.innerHTML = allCats.map(c => `<option value="${escapeHtml(c)}">`).join('');
       }
 
-      const tabs = [
-        { key: 'all', label: 'Tất cả', count: getVisiblePool().length },
-        ...categories.map(c => ({ key: c, label: c, count: catCounts[c] }))
-      ];
+      const visiblePool = state.links
+        .filter(i => !i.hidden)
+        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
 
-      container.innerHTML = tabs.map(tab => {
-        const active = state.category === tab.key;
-        const cls = active
-          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 hover:text-blue-600 dark:hover:text-blue-400';
-        const badgeHtml = state.isAdmin
-          ? `<span class="px-1.5 py-0.5 text-xs rounded-md font-semibold ${active ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">${tab.count}</span>`
-          : '';
+      const khoDropdownsHtml = state.khos.map(kho => {
+        const itemsInKho = visiblePool.filter(i => i.kho === kho.id);
+        const listHtml = itemsInKho.length > 0
+          ? itemsInKho.map(item => {
+              const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
+              const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+              return `
+                <a href="${escapeHtml(item.path)}" ${targetAttr} role="menuitem"
+                  class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/90 transition-colors">
+                  <div class="w-10 h-10 rounded-xl ${theme.iconBg} ring-1 ring-slate-200/80 dark:ring-slate-700/80 flex items-center justify-center text-xl shrink-0 overflow-hidden">
+                    ${renderAvatarInner(item)}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate transition-colors">
+                      ${escapeHtml(item.title)}
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                      ${escapeHtml(item.desc || item.category || '')}
+                    </p>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0"></i>
+                </a>
+              `;
+            }).join('')
+          : `<div class="px-4 py-5 text-center text-xs text-slate-500 dark:text-slate-400">Chưa có ứng dụng nào trong kho này.</div>`;
+
         return `
-          <button type="button" data-category="${escapeHtml(tab.key)}"
-            class="cat-tab inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border whitespace-nowrap transition-colors ${cls}">
-            <span>${escapeHtml(tab.label)}</span>
-            ${badgeHtml}
-          </button>
+          <div class="kho-dropdown-wrap relative">
+            <button type="button" data-kho-toggle="${escapeHtml(kho.id)}" aria-expanded="false" aria-haspopup="true"
+              class="kho-dropdown-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-300 shadow-xs whitespace-nowrap transition-colors">
+              <span>${escapeHtml(kho.icon || '📦')}</span>
+              <span>${escapeHtml(kho.name)}</span>
+              <span class="px-1.5 py-0.5 text-[11px] rounded-full font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 leading-none">${itemsInKho.length}</span>
+              <i data-lucide="chevron-down" class="kho-dropdown-chev w-3.5 h-3.5 text-slate-400 transition-transform duration-200"></i>
+            </button>
+
+            <div data-kho-menu="${escapeHtml(kho.id)}" role="menu"
+              class="kho-dropdown-menu hidden absolute left-0 top-full mt-2 w-80 sm:w-96 max-w-[calc(100vw-2rem)] max-h-[65vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 shadow-2xl z-40">
+              <div class="sticky top-0 z-10 px-4 py-2.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <span>${escapeHtml(kho.icon || '📦')}</span>
+                  <span>${escapeHtml(kho.name)}</span>
+                </span>
+                <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-300">${itemsInKho.length} mục</span>
+              </div>
+              <div class="p-2 space-y-1">${listHtml}</div>
+            </div>
+          </div>
         `;
       }).join('');
 
-      const datalist = document.getElementById('category-suggestions');
-      datalist.innerHTML = categories.map(c => `<option value="${escapeHtml(c)}">`).join('');
+      const manageBtnHtml = state.isAdmin
+        ? `<button type="button" id="btn-kho-quick-add"
+            class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-dashed border-indigo-300 dark:border-indigo-700 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 whitespace-nowrap transition-colors">
+            <i data-lucide="folder-plus" class="w-4 h-4"></i>
+            <span>+ Quản lý Kho</span>
+          </button>`
+        : '';
+
+      container.innerHTML = khoDropdownsHtml + manageBtnHtml;
+    }
+
+    function populateKhoSelect(selectedKhoId = '') {
+      const sel = document.getElementById('field-kho');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">— Không thuộc kho nào —</option>' +
+        state.khos.map(k => `<option value="${escapeHtml(k.id)}">${escapeHtml((k.icon || '📦') + ' ' + k.name)}</option>`).join('');
+      sel.value = selectedKhoId || '';
+    }
+
+    function renderKhoManageList() {
+      const listEl = document.getElementById('kho-manage-list');
+      if (!listEl) return;
+      if (state.khos.length === 0) {
+        listEl.innerHTML = '<p class="text-sm text-slate-500 dark:text-slate-400 text-center py-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">Chưa có kho nào. Hãy nhập tên kho mới ở ô phía trên.</p>';
+        return;
+      }
+      listEl.innerHTML = state.khos.map(kho => {
+        const count = state.links.filter(i => i.kho === kho.id).length;
+        return `
+          <div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60" data-kho-row="${escapeHtml(kho.id)}">
+            <input type="text" value="${escapeHtml(kho.icon || '📦')}" maxlength="4" data-kho-icon="${escapeHtml(kho.id)}"
+              class="w-11 px-1.5 py-1.5 text-center text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" value="${escapeHtml(kho.name)}" data-kho-name="${escapeHtml(kho.id)}"
+              class="flex-1 min-w-0 px-2.5 py-1.5 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 px-1.5 shrink-0">${count} bài</span>
+            <button type="button" data-kho-action="save" data-kho-id="${escapeHtml(kho.id)}" title="Lưu tên kho"
+              class="p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition-colors shrink-0">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </button>
+            <button type="button" data-kho-action="delete" data-kho-id="${escapeHtml(kho.id)}" title="Xóa kho này"
+              class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors shrink-0">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openKhoModal() {
+      renderKhoManageList();
+      document.getElementById('modal-kho').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('kho-new-name').focus();
+    }
+
+    function closeKhoModal() {
+      document.getElementById('modal-kho').classList.add('hidden');
     }
 
     function renderFolderSelect() {
@@ -2560,6 +2906,63 @@
         keys.map(f => `<option value="${escapeHtml(f)}" ${state.folder === f ? 'selected' : ''}>${escapeHtml(f)} (${folders[f]})</option>`).join('');
     }
 
+    function closeMoreAppsMenu() {
+      const menu = document.getElementById('more-apps-menu');
+      const btn = document.getElementById('btn-more-apps');
+      const chev = document.getElementById('more-apps-chevron');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (chev) chev.classList.remove('rotate-180');
+    }
+
+    function renderHeaderDropdown() {
+      const wrap = document.getElementById('header-more-wrap');
+      const countEl = document.getElementById('more-apps-count');
+      const headerBadge = document.getElementById('more-apps-header-badge');
+      const listEl = document.getElementById('more-apps-list');
+      if (!wrap || !listEl) return;
+
+      const menuItems = getMenuPool();
+      if (menuItems.length === 0) {
+        wrap.classList.add('hidden');
+        closeMoreAppsMenu();
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      if (countEl) countEl.textContent = menuItems.length;
+      if (headerBadge) headerBadge.textContent = `${menuItems.length} mục`;
+
+      listEl.innerHTML = menuItems.map(item => {
+        const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
+        const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+        return `
+          <a href="${escapeHtml(item.path)}" ${targetAttr} role="menuitem"
+            class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/90 transition-colors">
+            <div class="w-10 h-10 rounded-xl ${theme.iconBg} ring-1 ring-slate-200/80 dark:ring-slate-700/80 flex items-center justify-center text-xl shrink-0 overflow-hidden">
+              ${renderAvatarInner(item)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate transition-colors">
+                  ${escapeHtml(item.title)}
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="inline-block px-1.5 py-0.5 text-[10px] font-semibold rounded-md border shrink-0 ${theme.badge}">
+                  ${escapeHtml(item.category)}
+                </span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  ${escapeHtml(item.desc || '')}
+                </span>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0 transition-colors"></i>
+          </a>
+        `;
+      }).join('');
+    }
+
     function renderLinks() {
       const container = document.getElementById('links-container');
       const emptyEl = document.getElementById('empty-state');
@@ -2568,7 +2971,7 @@
       const userSummaryEl = document.getElementById('user-results-summary');
 
       const filtered = getFilteredLinks();
-      const hasUserFilter = state.search.trim() !== '' || state.category !== 'all';
+      const hasUserFilter = state.search.trim() !== '';
 
       adminSummaryEl.textContent = `${filtered.length} / ${state.links.length} mục`;
 
@@ -2658,8 +3061,19 @@
       const hiddenCardCls = item.hidden
         ? 'opacity-70 border-dashed border-amber-300 dark:border-amber-800'
         : 'border-slate-200/90 dark:border-slate-800';
+      const onHome = isOnHome(item);
+      const homeCls = onHome
+        ? 'text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+        : 'text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70';
       const hiddenBadge = item.hidden
         ? '<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">Đang ẩn</span>'
+        : '';
+      const khoObj = getKhoById(item.kho);
+      const khoBadge = khoObj
+        ? `<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 shrink-0">${escapeHtml((khoObj.icon || '📦') + ' ' + khoObj.name)}</span>`
+        : '';
+      const menuBadge = !onHome
+        ? '<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 shrink-0">Menu trên</span>'
         : '';
 
       return `
@@ -2674,10 +3088,16 @@
                 <span class="px-2.5 py-1 text-xs font-semibold rounded-lg border truncate ${theme.badge}">
                   ${escapeHtml(item.category)}
                 </span>
+                ${khoBadge}
+                ${menuBadge}
                 ${hiddenBadge}
               </div>
 
               <div class="flex items-center gap-0.5 shrink-0">
+                <button type="button" data-action="toggle-home" data-id="${escapeHtml(item.id)}" title="${onHome ? 'Đang ở Màn hình chủ — Bấm để đưa lên Menu trên' : 'Đang ở Menu trên — Bấm để hiện ở Màn hình chủ'}"
+                  class="p-1.5 rounded-lg transition-colors ${homeCls}">
+                  <i data-lucide="${onHome ? 'home' : 'panel-top'}" class="w-4 h-4"></i>
+                </button>
                 <button type="button" data-action="toggle-hide" data-id="${escapeHtml(item.id)}" title="${item.hidden ? 'Hiện lại cho người dùng' : 'Ẩn khỏi người dùng'}"
                   class="p-1.5 rounded-lg transition-colors ${hideCls}">
                   <i data-lucide="${item.hidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>
@@ -2740,8 +3160,19 @@
       const hiddenRowCls = item.hidden
         ? 'opacity-70 border-dashed border-amber-300 dark:border-amber-800'
         : 'border-slate-200/90 dark:border-slate-800';
+      const onHome = isOnHome(item);
+      const homeCls = onHome
+        ? 'text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+        : 'text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70';
       const hiddenBadge = item.hidden
         ? '<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Đang ẩn</span>'
+        : '';
+      const khoObj = getKhoById(item.kho);
+      const khoBadge = khoObj
+        ? `<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300">${escapeHtml((khoObj.icon || '📦') + ' ' + khoObj.name)}</span>`
+        : '';
+      const menuBadge = !onHome
+        ? '<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">Menu trên</span>'
         : '';
 
       return `
@@ -2754,6 +3185,8 @@
               <div class="flex flex-wrap items-center gap-2">
                 <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</h3>
                 <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md border ${theme.badge}">${escapeHtml(item.category)}</span>
+                ${khoBadge}
+                ${menuBadge}
                 ${hiddenBadge}
               </div>
               <div class="flex items-center gap-2 mt-1">
@@ -2767,6 +3200,10 @@
           </div>
 
           <div class="flex items-center justify-end gap-1.5 shrink-0">
+            <button type="button" data-action="toggle-home" data-id="${escapeHtml(item.id)}" title="${onHome ? 'Đang ở Màn hình chủ — Bấm để đưa lên Menu trên' : 'Đang ở Menu trên — Bấm để hiện ở Màn hình chủ'}"
+              class="p-2 rounded-lg transition-colors ${homeCls}">
+              <i data-lucide="${onHome ? 'home' : 'panel-top'}" class="w-4 h-4"></i>
+            </button>
             <button type="button" data-action="toggle-hide" data-id="${escapeHtml(item.id)}" title="${item.hidden ? 'Hiện lại cho người dùng' : 'Ẩn khỏi người dùng'}"
               class="p-2 rounded-lg transition-colors ${hideCls}">
               <i data-lucide="${item.hidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>
@@ -2793,16 +3230,201 @@
       `;
     }
 
+    function loadMobileViewPref() {
+      try {
+        const saved = localStorage.getItem(MOBILE_VIEW_KEY);
+        if (saved === '1') state.mobileView = true;
+      } catch (e) { /* ignore */ }
+    }
+
+    function setMobileView(enabled) {
+      state.mobileView = Boolean(enabled);
+      state.mobilePage = 0;
+      if (!state.mobileView) state.mobileDrawerOpen = false;
+      try {
+        localStorage.setItem(MOBILE_VIEW_KEY, state.mobileView ? '1' : '0');
+      } catch (e) { /* ignore */ }
+      closeMoreAppsMenu();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMobileView() {
+      const heroEl = document.getElementById('user-hero');
+      const desktopMain = document.getElementById('desktop-main');
+      const mobileShell = document.getElementById('mobile-view-shell');
+      const headerMoreWrap = document.getElementById('header-more-wrap');
+      const btnMobile = document.getElementById('btn-mobile-view');
+      const iconMobile = document.getElementById('icon-mobile-view');
+      const labelMobile = document.getElementById('label-mobile-view');
+
+      if (btnMobile) {
+        if (state.mobileView) {
+          btnMobile.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-blue-500 bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-xs';
+          btnMobile.title = 'Quay lại giao diện đầy đủ';
+          if (iconMobile) iconMobile.setAttribute('data-lucide', 'monitor');
+          if (labelMobile) labelMobile.textContent = 'Bản đầy đủ';
+        } else {
+          btnMobile.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors';
+          btnMobile.title = 'Chuyển sang Chế độ Mobile (lưới 2x3 ô vuông)';
+          if (iconMobile) iconMobile.setAttribute('data-lucide', 'smartphone');
+          if (labelMobile) labelMobile.textContent = 'Mobile';
+        }
+      }
+
+      if (!mobileShell || !desktopMain) return;
+
+      if (!state.mobileView) {
+        if (heroEl) heroEl.classList.remove('hidden');
+        desktopMain.classList.remove('hidden');
+        mobileShell.classList.add('hidden');
+        return;
+      }
+
+      // Active Mobile Mode: hide desktop hero/main & top dropdown (secondary apps live in the mobile drawer)
+      if (heroEl) heroEl.classList.add('hidden');
+      desktopMain.classList.add('hidden');
+      if (headerMoreWrap) headerMoreWrap.classList.add('hidden');
+      mobileShell.classList.remove('hidden');
+
+      // Strictly exclude hidden apps (item.hidden === true never appears in Mobile Mode)
+      const mainApps = state.links
+        .filter(item => !item.hidden && isOnHome(item))
+        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+      const subApps = state.links
+        .filter(item => !item.hidden && !isOnHome(item))
+        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+
+      const gridEl = document.getElementById('mobile-main-grid');
+      const emptyEl = document.getElementById('mobile-main-empty');
+      const pagerEl = document.getElementById('mobile-pager');
+      const pageInfoEl = document.getElementById('mobile-page-info');
+      const btnPrev = document.getElementById('btn-mobile-prev');
+      const btnNext = document.getElementById('btn-mobile-next');
+      const subTitleEl = document.getElementById('mobile-main-subtitle');
+
+      const PAGE_SIZE = 6; // Lưới 2x3 ô vuông
+      const totalPages = Math.max(1, Math.ceil(mainApps.length / PAGE_SIZE));
+      if (state.mobilePage >= totalPages) state.mobilePage = totalPages - 1;
+      if (state.mobilePage < 0) state.mobilePage = 0;
+
+      if (subTitleEl) {
+        subTitleEl.textContent = `Lưới 2×3 ô vuông · ${mainApps.length} ứng dụng chính`;
+      }
+
+      if (mainApps.length === 0) {
+        gridEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        pagerEl.classList.add('hidden');
+      } else {
+        gridEl.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+        const start = state.mobilePage * PAGE_SIZE;
+        const pageItems = mainApps.slice(start, start + PAGE_SIZE);
+
+        gridEl.innerHTML = pageItems.map(item => {
+          const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
+          const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+          return `
+            <a href="${escapeHtml(item.path)}" ${targetAttr}
+              class="card-hover group aspect-square flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 overflow-hidden active:scale-[0.98] transition-all">
+              <div class="h-1.5 w-full bg-gradient-to-r ${theme.bar} shrink-0"></div>
+              <div class="flex-1 p-3 flex flex-col items-center justify-center text-center gap-2 min-h-0">
+                <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl ${theme.iconBg} ring-1 ring-slate-200/80 dark:ring-slate-700/80 flex items-center justify-center text-3xl sm:text-4xl shrink-0 overflow-hidden shadow-xs group-hover:scale-105 transition-transform">
+                  ${renderAvatarInner(item)}
+                </div>
+                <h3 class="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 leading-snug line-clamp-2 w-full">
+                  ${escapeHtml(item.title)}
+                </h3>
+                <span class="inline-block px-2 py-0.5 text-[10px] font-semibold rounded-full border max-w-full truncate ${theme.badge}">
+                  ${escapeHtml(item.category)}
+                </span>
+              </div>
+            </a>
+          `;
+        }).join('');
+
+        if (totalPages > 1) {
+          pagerEl.classList.remove('hidden');
+          pageInfoEl.textContent = `Trang ${state.mobilePage + 1} / ${totalPages}`;
+          btnPrev.disabled = state.mobilePage === 0;
+          btnNext.disabled = state.mobilePage >= totalPages - 1;
+        } else {
+          pagerEl.classList.add('hidden');
+        }
+      }
+
+      // Render Secondary Apps Collapsible Drawer
+      const drawerEl = document.getElementById('mobile-more-drawer');
+      const moreCountEl = document.getElementById('mobile-more-count');
+      const moreListEl = document.getElementById('mobile-more-list');
+      const moreToggleBtn = document.getElementById('btn-mobile-more-toggle');
+      const moreChev = document.getElementById('mobile-more-chevron');
+
+      if (subApps.length === 0) {
+        drawerEl.classList.add('hidden');
+      } else {
+        drawerEl.classList.remove('hidden');
+        moreCountEl.textContent = subApps.length;
+        const renderMobileSubRow = (item) => {
+          const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
+          const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+          return `
+            <a href="${escapeHtml(item.path)}" ${targetAttr}
+              class="group flex items-center gap-3 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
+              <div class="w-10 h-10 rounded-xl ${theme.iconBg} ring-1 ring-slate-200/80 dark:ring-slate-700/80 flex items-center justify-center text-xl shrink-0 overflow-hidden">
+                ${renderAvatarInner(item)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">
+                  ${escapeHtml(item.title)}
+                </p>
+                <span class="inline-block mt-0.5 px-1.5 py-0.5 text-[10px] font-semibold rounded-md border ${theme.badge}">
+                  ${escapeHtml(item.category)}
+                </span>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0"></i>
+            </a>
+          `;
+        };
+        const groupedHtml = [];
+        state.khos.forEach(kho => {
+          const itemsInKho = subApps.filter(i => i.kho === kho.id);
+          if (itemsInKho.length > 0) {
+            groupedHtml.push(
+              `<div class="px-2 pt-1.5 pb-0.5 text-[11px] font-bold text-indigo-600 dark:text-indigo-300 flex items-center gap-1.5"><span>${escapeHtml(kho.icon || '📦')}</span><span>${escapeHtml(kho.name)}</span></div>` +
+              itemsInKho.map(renderMobileSubRow).join('')
+            );
+          }
+        });
+        const ungrouped = subApps.filter(i => !getKhoById(i.kho));
+        if (ungrouped.length > 0) {
+          if (groupedHtml.length > 0) {
+            groupedHtml.push('<div class="px-2 pt-1.5 pb-0.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">Khác</div>');
+          }
+          groupedHtml.push(ungrouped.map(renderMobileSubRow).join(''));
+        }
+        moreListEl.innerHTML = groupedHtml.join('');
+
+        moreListEl.classList.toggle('hidden', !state.mobileDrawerOpen);
+        moreToggleBtn.setAttribute('aria-expanded', state.mobileDrawerOpen ? 'true' : 'false');
+        moreChev.classList.toggle('rotate-180', state.mobileDrawerOpen);
+      }
+    }
+
     function renderAll() {
       renderModeChrome();
       renderEventTheme();
       renderStats();
       renderCategoryTabs();
       renderFolderSelect();
+      renderHeaderDropdown();
       renderLinks();
+      renderMobileView();
       updateViewToggleUI();
       updatePinnedFilterUI();
       updateHiddenFilterUI();
+      updateMenuFilterUI();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2811,6 +3433,16 @@
       if (!btn) return;
       if (state.onlyHidden) {
         btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl border border-slate-400 dark:border-slate-500 bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white transition-colors';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors';
+      }
+    }
+
+    function updateMenuFilterUI() {
+      const btn = document.getElementById('btn-filter-menu');
+      if (!btn) return;
+      if (state.onlyMenu) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition-colors';
       } else {
         btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors';
       }
@@ -2849,6 +3481,7 @@
         document.getElementById('field-title').value = item.title;
         document.getElementById('field-path').value = item.path || '';
         document.getElementById('field-category').value = item.category;
+        populateKhoSelect(item.kho || '');
         document.getElementById('field-color').value = item.color || 'blue';
         document.getElementById('field-desc').value = item.desc || '';
         document.getElementById('field-logo').value = item.logo || '';
@@ -2857,6 +3490,7 @@
         document.getElementById('field-newtab').checked = Boolean(item.newTab);
         document.getElementById('field-pinned').checked = Boolean(item.pinned);
         document.getElementById('field-hidden').checked = Boolean(item.hidden);
+        document.getElementById('field-show-home').checked = isOnHome(item);
       } else {
         titleEl.textContent = 'Thêm liên kết ứng dụng mới';
         document.getElementById('field-id').value = '';
@@ -2864,9 +3498,8 @@
         document.getElementById('field-icon').value = '📄';
         document.getElementById('field-newtab').checked = true;
         document.getElementById('field-hidden').checked = false;
-        if (state.category !== 'all') {
-          document.getElementById('field-category').value = state.category;
-        }
+        document.getElementById('field-show-home').checked = true;
+        populateKhoSelect(state.activeKho !== 'home' && state.activeKho !== 'all' ? state.activeKho : '');
       }
 
       updateLogoPreview();
@@ -3040,13 +3673,96 @@
         }
       });
 
-      // Category Tabs delegation
+      // Kho Dropdowns delegation (chỉ xổ danh sách xuống, giữ nguyên các ứng dụng chính)
       document.getElementById('category-tabs').addEventListener('click', (e) => {
-        const btn = e.target.closest('.cat-tab');
+        if (e.target.closest('#btn-kho-quick-add')) {
+          closeAllKhoDropdowns();
+          openKhoModal();
+          return;
+        }
+        const btn = e.target.closest('.kho-dropdown-btn');
         if (!btn) return;
-        state.category = btn.getAttribute('data-category');
-        renderCategoryTabs();
-        renderLinks();
+        e.stopPropagation();
+        const khoId = btn.getAttribute('data-kho-toggle');
+        const wrap = btn.closest('.kho-dropdown-wrap');
+        const menu = wrap ? wrap.querySelector('.kho-dropdown-menu') : null;
+        const chev = btn.querySelector('.kho-dropdown-chev');
+        const isOpen = menu && !menu.classList.contains('hidden');
+
+        closeAllKhoDropdowns();
+        if (!isOpen && menu) {
+          menu.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+          if (chev) chev.classList.add('rotate-180');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.kho-dropdown-wrap')) {
+          closeAllKhoDropdowns();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllKhoDropdowns();
+      });
+
+      // Quản lý Kho modal listeners
+      document.getElementById('btn-kho-open').addEventListener('click', openKhoModal);
+      document.getElementById('btn-kho-close').addEventListener('click', closeKhoModal);
+      document.getElementById('btn-kho-done').addEventListener('click', closeKhoModal);
+
+      document.getElementById('form-kho-add').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('kho-new-name');
+        const iconInput = document.getElementById('kho-new-icon');
+        const name = nameInput.value.trim();
+        const icon = (iconInput.value.trim() || '📦');
+        if (!name) return;
+        const id = 'kho-' + Date.now();
+        state.khos.push({ id, name, icon });
+        saveKhos();
+        markUnsaved(true);
+        nameInput.value = '';
+        iconInput.value = '📦';
+        renderKhoManageList();
+        renderAll();
+        showToast(`Đã tạo kho "${name}"!`);
+      });
+
+      document.getElementById('kho-manage-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-kho-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-kho-action');
+        const khoId = btn.getAttribute('data-kho-id');
+        const idx = state.khos.findIndex(k => k.id === khoId);
+        if (idx === -1) return;
+
+        if (action === 'save') {
+          const nameEl = document.querySelector(`input[data-kho-name="${khoId}"]`);
+          const iconEl = document.querySelector(`input[data-kho-icon="${khoId}"]`);
+          const newName = (nameEl ? nameEl.value.trim() : '') || state.khos[idx].name;
+          const newIcon = (iconEl ? iconEl.value.trim() : '') || '📦';
+          state.khos[idx].name = newName;
+          state.khos[idx].icon = newIcon;
+          saveKhos();
+          markUnsaved(true);
+          renderKhoManageList();
+          renderAll();
+          showToast(`Đã cập nhật tên kho thành "${newName}"!`);
+        } else if (action === 'delete') {
+          const removedName = state.khos[idx].name;
+          state.khos.splice(idx, 1);
+          state.links.forEach(item => {
+            if (item.kho === khoId) item.kho = '';
+          });
+          if (state.activeKho === khoId) state.activeKho = state.isAdmin ? 'all' : 'home';
+          saveKhos();
+          saveLinks();
+          markUnsaved(true);
+          renderKhoManageList();
+          renderAll();
+          showToast(`Đã xóa kho "${removedName}" (các ứng dụng vẫn được giữ nguyên)`);
+        }
       });
 
       // Folder & Sort Selects (Admin)
@@ -3071,6 +3787,74 @@
         updateHiddenFilterUI();
         renderLinks();
       });
+      document.getElementById('btn-filter-menu').addEventListener('click', () => {
+        state.onlyMenu = !state.onlyMenu;
+        updateMenuFilterUI();
+        renderLinks();
+      });
+
+      // Header "Ứng dụng khác" dropdown toggle & outside/Escape close
+      const btnMoreApps = document.getElementById('btn-more-apps');
+      const moreAppsMenu = document.getElementById('more-apps-menu');
+      const moreAppsWrap = document.getElementById('header-more-wrap');
+      const moreAppsChev = document.getElementById('more-apps-chevron');
+      if (btnMoreApps && moreAppsMenu) {
+        btnMoreApps.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = !moreAppsMenu.classList.contains('hidden');
+          if (isOpen) {
+            closeMoreAppsMenu();
+          } else {
+            moreAppsMenu.classList.remove('hidden');
+            btnMoreApps.setAttribute('aria-expanded', 'true');
+            if (moreAppsChev) moreAppsChev.classList.add('rotate-180');
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (moreAppsWrap && !moreAppsWrap.contains(e.target)) {
+            closeMoreAppsMenu();
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeMoreAppsMenu();
+        });
+      }
+
+      // Mobile View Mode listeners
+      const btnMobileView = document.getElementById('btn-mobile-view');
+      if (btnMobileView) {
+        btnMobileView.addEventListener('click', () => setMobileView(!state.mobileView));
+      }
+      const btnMobileExit = document.getElementById('btn-mobile-exit');
+      if (btnMobileExit) {
+        btnMobileExit.addEventListener('click', () => setMobileView(false));
+      }
+      const btnMobilePrev = document.getElementById('btn-mobile-prev');
+      if (btnMobilePrev) {
+        btnMobilePrev.addEventListener('click', () => {
+          if (state.mobilePage > 0) {
+            state.mobilePage--;
+            renderMobileView();
+            if (window.lucide) lucide.createIcons();
+          }
+        });
+      }
+      const btnMobileNext = document.getElementById('btn-mobile-next');
+      if (btnMobileNext) {
+        btnMobileNext.addEventListener('click', () => {
+          state.mobilePage++;
+          renderMobileView();
+          if (window.lucide) lucide.createIcons();
+        });
+      }
+      const btnMobileMoreToggle = document.getElementById('btn-mobile-more-toggle');
+      if (btnMobileMoreToggle) {
+        btnMobileMoreToggle.addEventListener('click', () => {
+          state.mobileDrawerOpen = !state.mobileDrawerOpen;
+          renderMobileView();
+          if (window.lucide) lucide.createIcons();
+        });
+      }
 
       // View mode (Admin)
       document.getElementById('btn-view-grid').addEventListener('click', () => {
@@ -3088,9 +3872,11 @@
       function resetFilters() {
         state.search = '';
         state.category = 'all';
+        state.activeKho = state.isAdmin ? 'all' : 'home';
         state.folder = 'all';
         state.onlyPinned = false;
         state.onlyHidden = false;
+        state.onlyMenu = false;
         searchInput.value = '';
         clearSearchBtn.classList.add('hidden');
         renderAll();
@@ -3108,6 +3894,17 @@
         if (action === 'copy') {
           const path = btn.getAttribute('data-path');
           copyText(path, `Đã sao chép: ${path}`);
+        } else if (action === 'toggle-home') {
+          const item = state.links.find(l => l.id === id);
+          if (item) {
+            item.showOnHome = !isOnHome(item);
+            saveLinks();
+            markUnsaved(true);
+            renderAll();
+            showToast(item.showOnHome
+              ? 'Đã đưa ứng dụng ra Màn hình chủ'
+              : 'Đã chuyển ứng dụng lên mục "Ứng dụng khác" ở trên');
+          }
         } else if (action === 'toggle-hide') {
           const item = state.links.find(l => l.id === id);
           if (item) {
@@ -3150,6 +3947,7 @@
         const title = document.getElementById('field-title').value.trim();
         const path = document.getElementById('field-path').value.trim();
         const category = document.getElementById('field-category').value.trim() || 'Khác';
+        const kho = (document.getElementById('field-kho')?.value || '').trim();
         const color = document.getElementById('field-color').value;
         const desc = document.getElementById('field-desc').value.trim();
         const logo = document.getElementById('field-logo').value.trim();
@@ -3159,6 +3957,7 @@
         const newTab = document.getElementById('field-newtab').checked;
         const pinned = document.getElementById('field-pinned').checked;
         const hidden = document.getElementById('field-hidden').checked;
+        const showOnHome = document.getElementById('field-show-home').checked;
 
         if (!title || !path) {
           showToast('Vui lòng nhập đầy đủ Tên hiển thị và Đường dẫn.', 'error');
@@ -3172,6 +3971,7 @@
           path,
           logo,
           category,
+          kho,
           color,
           desc,
           icon,
@@ -3179,7 +3979,8 @@
           embedLink: false,
           newTab,
           pinned,
-          hidden
+          hidden,
+          showOnHome
         };
 
         if (id) {
@@ -3401,6 +4202,7 @@
             htmlCode: String(item.htmlCode || ''),
             embedLink: Boolean(item.embedLink),
             category: String(item.category || 'Khác'),
+            kho: String(item.kho || ''),
             desc: String(item.desc || ''),
             logo: String(item.logo || ''),
             icon: String(item.icon || '📄'),
@@ -3408,7 +4210,8 @@
             tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
             newTab: item.newTab !== false,
             pinned: Boolean(item.pinned),
-            hidden: Boolean(item.hidden)
+            hidden: Boolean(item.hidden),
+            showOnHome: item.showOnHome !== false
           }));
           saveLinks();
           closeExportModal();
@@ -3433,7 +4236,10 @@
       window.addEventListener('scroll', () => {
         const currentY = window.scrollY || 0;
         if (!topHeader) return;
-        if (currentY > 64 && currentY > lastScrollY + 4) {
+        const moreMenuOpen = !document.getElementById('more-apps-menu')?.classList.contains('hidden');
+        if (moreMenuOpen) {
+          topHeader.classList.remove('-translate-y-full');
+        } else if (currentY > 64 && currentY > lastScrollY + 4) {
           topHeader.classList.add('-translate-y-full');
         } else if (currentY < lastScrollY - 4 || currentY <= 40) {
           topHeader.classList.remove('-translate-y-full');
@@ -3442,7 +4248,7 @@
       }, { passive: true });
 
       // Click backdrop to close modals
-      ['modal-link', 'modal-delete', 'modal-export', 'modal-login', 'modal-sheet', 'modal-save-apply', 'modal-bgm'].forEach(modalId => {
+      ['modal-link', 'modal-delete', 'modal-export', 'modal-login', 'modal-sheet', 'modal-save-apply', 'modal-bgm', 'modal-kho'].forEach(modalId => {
         const el = document.getElementById(modalId);
         el.addEventListener('click', (e) => {
           if (e.target === el) el.classList.add('hidden');
@@ -3522,6 +4328,11 @@
         /\/\/ __THEME_CONFIG_START__[\s\S]*?\/\/ __THEME_CONFIG_END__/,
         () => `// __THEME_CONFIG_START__\n    const CHU_DE_MAC_DINH = ${safeThemeJson};\n    // __THEME_CONFIG_END__`
       );
+      const safeKhoJson = JSON.stringify(state.khos || DANH_SACH_KHO, null, 2).replace(/<\/script>/gi, '<\\/script>');
+      out = out.replace(
+        /\/\/ __KHO_CONFIG_START__[\s\S]*?\/\/ __KHO_CONFIG_END__/,
+        () => `// __KHO_CONFIG_START__\n    const DANH_SACH_KHO = ${safeKhoJson};\n    // __KHO_CONFIG_END__`
+      );
       out = out.replace(
         /\/\/ __BGM_CONFIG_START__[\s\S]*?\/\/ __BGM_CONFIG_END__/,
         () => `// __BGM_CONFIG_START__\n    const NHAC_NEN_MAC_DINH = ${safeBgmJson};\n    // __BGM_CONFIG_END__`
@@ -3545,12 +4356,14 @@
       cleanRoot.querySelectorAll('head style:not(#app-custom-style)').forEach(el => el.remove());
       INITIAL_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + cleanRoot.outerHTML;
       state.links = loadLinks();
+      state.khos = loadKhos();
       state.isAdmin = loadAdminSession();
       state.eventTheme = loadEventTheme();
       state.scriptUrl = loadScriptUrl();
       state.sheetUrl = loadSheetUrl();
       state.bgm = loadBgmConfig();
       loadTheme();
+      loadMobileViewPref();
       initEvents();
       renderAll();
       applyBgmAudio(true);
