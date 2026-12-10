@@ -469,6 +469,12 @@
           <span>Quản lý Kho</span>
         </button>
 
+        <button id="btn-account-open" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300/80 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="key-round" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+          <span>Tài khoản</span>
+        </button>
+
         <button id="btn-bgm-open" type="button"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-purple-300/80 dark:border-purple-800 bg-white dark:bg-slate-900 text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-slate-800 transition-colors">
           <i data-lucide="music" class="w-4 h-4 text-purple-600 dark:text-purple-400"></i>
@@ -1186,6 +1192,69 @@
     </div>
   </div>
 
+  <!-- Modal: Tùy chỉnh tài khoản Admin -->
+  <div id="modal-account" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Tùy chỉnh tài khoản Admin</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Đổi tên đăng nhập và mật khẩu quản trị</p>
+          </div>
+        </div>
+        <button id="btn-account-close" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-account" class="p-6 space-y-4">
+        <div>
+          <label for="acc-username" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+            Tên tài khoản Admin <span class="text-rose-500">*</span>
+          </label>
+          <input id="acc-username" type="text" required autocomplete="off"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+
+        <div>
+          <label for="acc-password" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+            Mật khẩu mới <span class="text-rose-500">*</span>
+          </label>
+          <input id="acc-password" type="password" required autocomplete="new-password" placeholder="Nhập mật khẩu mới"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+
+        <div>
+          <label for="acc-password-confirm" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+            Nhập lại mật khẩu mới <span class="text-rose-500">*</span>
+          </label>
+          <input id="acc-password-confirm" type="password" required autocomplete="new-password" placeholder="Nhập lại để xác nhận"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+
+        <p id="acc-error" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400"></p>
+
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          Sau khi đổi, thầy bấm <strong>Lưu &amp; Áp dụng</strong> để lưu cố định tài khoản mới vào file HTML xuất ra.
+        </p>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <button id="btn-account-cancel" type="button"
+            class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Hủy
+          </button>
+          <button type="submit"
+            class="px-5 py-2 text-sm font-semibold rounded-xl bg-amber-600 hover:bg-amber-700 text-white shadow-xs">
+            Lưu tài khoản
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal: Delete Confirmation (Admin) -->
   <div id="modal-delete" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
@@ -1660,10 +1729,12 @@
     // =========================================================================
     // TÀI KHOẢN QUẢN TRỊ (ADMIN) — THẦY CÓ THỂ ĐỔI MẬT KHẨU TẠI ĐÂY
     // =========================================================================
+    // __ADMIN_AUTH_START__
     const ADMIN_AUTH = {
       username: 'admin',
       password: 'codethaytruong'
     };
+    // __ADMIN_AUTH_END__
 
     // =========================================================================
     // KẾT NỐI GOOGLE SHEET TỰ ĐỘNG TẢI DANH SÁCH HTML
@@ -1770,6 +1841,7 @@
     const THEME_KEY = 'code_thay_truong_theme_v1';
     const MOBILE_VIEW_KEY = 'ctt_mobile_view_v1';
     const KHO_STORAGE_KEY = 'ctt_khos_v1';
+    const ADMIN_AUTH_KEY = 'ctt_admin_auth_v1';
     const EVENT_THEME_KEY = 'code_thay_truong_event_theme_v1';
     const SESSION_KEY = 'code_thay_truong_admin_session_v1';
     const SHEET_URL_KEY = 'code_thay_truong_sheet_url_v1';
@@ -1888,6 +1960,30 @@
       return state.khos.find(k => k.id === khoId) || null;
     }
 
+    function loadAdminAuth() {
+      try {
+        const raw = localStorage.getItem(ADMIN_AUTH_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.username && parsed.password) {
+            ADMIN_AUTH.username = String(parsed.username);
+            ADMIN_AUTH.password = String(parsed.password);
+          }
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    function saveAdminAuth(username, password) {
+      ADMIN_AUTH.username = String(username || 'admin').trim() || 'admin';
+      ADMIN_AUTH.password = String(password || 'codethaytruong');
+      try {
+        localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({
+          username: ADMIN_AUTH.username,
+          password: ADMIN_AUTH.password
+        }));
+      } catch (e) { /* ignore */ }
+    }
+
     function loadTheme() {
       try {
         const saved = localStorage.getItem(THEME_KEY);
@@ -1977,7 +2073,7 @@
       }
     }
 
-    const APPS_SCRIPT_TEMPLATE = "const ADMIN_PASSWORD = 'codethaytruong';\nconst SHEET_LINKS = 'Danh_Sach_HTML';\nconst SHEET_CONFIG = 'Cau_Hinh';\nconst HEADERS = ['id','type','title','path','logo','category','kho','desc','icon','color','tags','embedLink','newTab','pinned','hidden','showOnHome','htmlCode'];\n\nfunction doGet(e) {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  const shLinks = ss.getSheetByName(SHEET_LINKS);\n  const shCfg = ss.getSheetByName(SHEET_CONFIG);\n  const links = [];\n  if (shLinks && shLinks.getLastRow() >= 2) {\n    const data = shLinks.getDataRange().getValues();\n    const hdr = data[0].map(h => String(h || '').trim().toLowerCase());\n    const col = (row, name) => {\n      const i = hdr.indexOf(name.toLowerCase());\n      return i !== -1 ? row[i] : '';\n    };\n    const toBool = (v, def) => {\n      if (typeof v === 'boolean') return v;\n      const s = String(v || '').trim().toLowerCase();\n      if (s === 'true' || s === '1' || s === 'yes') return true;\n      if (s === 'false' || s === '0' || s === 'no') return false;\n      return def;\n    };\n    for (let r = 1; r < data.length; r++) {\n      const row = data[r];\n      const title = String(col(row, 'title') || '').trim();\n      const path = String(col(row, 'path') || '').trim();\n      if (!title && !path) continue;\n      const htmlCode = String(col(row, 'htmlCode') || '');\n      const typeVal = htmlCode ? 'html' : (String(col(row, 'type') || '').trim() === 'html' ? 'html' : 'link');\n      const tagsRaw = String(col(row, 'tags') || '');\n      links.push({\n        id: String(col(row, 'id') || ('row-' + r)),\n        type: typeVal,\n        title: title || 'Chua dat ten',\n        path: path,\n        logo: String(col(row, 'logo') || '').trim(),\n        category: String(col(row, 'category') || 'Khac').trim(),\n        kho: String(col(row, 'kho') || '').trim(),\n        desc: String(col(row, 'desc') || '').trim(),\n        icon: String(col(row, 'icon') || '📄').trim(),\n        color: String(col(row, 'color') || 'blue').trim(),\n        tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [],\n        embedLink: toBool(col(row, 'embedLink'), true),\n        newTab: toBool(col(row, 'newTab'), true),\n        pinned: toBool(col(row, 'pinned'), false),\n        hidden: toBool(col(row, 'hidden'), false),\n        showOnHome: toBool(col(row, 'showOnHome'), true),\n        htmlCode: htmlCode\n      });\n    }\n  }\n  let eventTheme = 'default';\n  if (shCfg && shCfg.getLastRow() >= 2) {\n    const cfgData = shCfg.getDataRange().getValues();\n    for (let i = 1; i < cfgData.length; i++) {\n      if (String(cfgData[i][0]).trim() === 'eventTheme') {\n        eventTheme = String(cfgData[i][1] || 'default').trim();\n      }\n    }\n  }\n  return ContentService\n    .createTextOutput(JSON.stringify({ ok: true, links: links, eventTheme: eventTheme }))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doPost(e) {\n  try {\n    const payload = JSON.parse(e.postData.contents || '{}');\n    if (payload.password !== ADMIN_PASSWORD) {\n      return ContentService\n        .createTextOutput(JSON.stringify({ ok: false, error: 'Sai mat khau quan tri' }))\n        .setMimeType(ContentService.MimeType.JSON);\n    }\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    let shLinks = ss.getSheetByName(SHEET_LINKS);\n    if (!shLinks) shLinks = ss.insertSheet(SHEET_LINKS);\n    const links = Array.isArray(payload.links) ? payload.links : [];\n    const rows = [HEADERS];\n    links.forEach(item => {\n      rows.push([\n        item.id || '',\n        item.type || 'link',\n        item.title || '',\n        item.path || '',\n        item.logo || '',\n        item.category || 'Khac',\n        item.kho || '',\n        item.desc || '',\n        item.icon || '📄',\n        item.color || 'blue',\n        Array.isArray(item.tags) ? item.tags.join(', ') : '',\n        Boolean(item.embedLink),\n        item.newTab !== false,\n        Boolean(item.pinned),\n        Boolean(item.hidden),\n        item.showOnHome !== false,\n        item.htmlCode || ''\n      ]);\n    });\n    shLinks.clearContents();\n    shLinks.getRange(1, 1, rows.length, HEADERS.length).setValues(rows);\n\n    let shCfg = ss.getSheetByName(SHEET_CONFIG);\n    if (!shCfg) shCfg = ss.insertSheet(SHEET_CONFIG);\n    const themeVal = String(payload.eventTheme || 'default');\n    shCfg.clearContents();\n    shCfg.getRange(1, 1, 2, 3).setValues([\n      ['key', 'value', 'ghi_chu'],\n      ['eventTheme', themeVal, 'default, tet, khaigiang, nhagiao, festival, noel, muathi']\n    ]);\n\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: true, count: links.length, eventTheme: themeVal }))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}";
+    const APPS_SCRIPT_TEMPLATE = "const ADMIN_PASSWORD = 'codethaytruong';\nconst SHEET_LINKS = 'Danh_Sach_HTML';\nconst SHEET_CONFIG = 'Cau_Hinh';\nconst HEADERS = ['id','type','title','path','logo','category','kho','desc','icon','color','tags','embedLink','newTab','pinned','hidden','showOnHome','htmlCode'];\n\nfunction doGet(e) {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  const shLinks = ss.getSheetByName(SHEET_LINKS);\n  const shCfg = ss.getSheetByName(SHEET_CONFIG);\n  const links = [];\n  if (shLinks && shLinks.getLastRow() >= 2) {\n    const data = shLinks.getDataRange().getValues();\n    const hdr = data[0].map(h => String(h || '').trim().toLowerCase());\n    const col = (row, name) => {\n      const i = hdr.indexOf(name.toLowerCase());\n      return i !== -1 ? row[i] : '';\n    };\n    const toBool = (v, def) => {\n      if (typeof v === 'boolean') return v;\n      const s = String(v || '').trim().toLowerCase();\n      if (s === 'true' || s === '1' || s === 'yes') return true;\n      if (s === 'false' || s === '0' || s === 'no') return false;\n      return def;\n    };\n    for (let r = 1; r < data.length; r++) {\n      const row = data[r];\n      const title = String(col(row, 'title') || '').trim();\n      const path = String(col(row, 'path') || '').trim();\n      if (!title && !path) continue;\n      const htmlCode = String(col(row, 'htmlCode') || '');\n      const typeVal = htmlCode ? 'html' : (String(col(row, 'type') || '').trim() === 'html' ? 'html' : 'link');\n      const tagsRaw = String(col(row, 'tags') || '');\n      links.push({\n        id: String(col(row, 'id') || ('row-' + r)),\n        type: typeVal,\n        title: title || 'Chua dat ten',\n        path: path,\n        logo: String(col(row, 'logo') || '').trim(),\n        category: String(col(row, 'category') || 'Khac').trim(),\n        kho: String(col(row, 'kho') || '').trim(),\n        desc: String(col(row, 'desc') || '').trim(),\n        icon: String(col(row, 'icon') || '📄').trim(),\n        color: String(col(row, 'color') || 'blue').trim(),\n        tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [],\n        embedLink: toBool(col(row, 'embedLink'), true),\n        newTab: toBool(col(row, 'newTab'), true),\n        pinned: toBool(col(row, 'pinned'), false),\n        hidden: toBool(col(row, 'hidden'), false),\n        showOnHome: toBool(col(row, 'showOnHome'), true),\n        htmlCode: htmlCode\n      });\n    }\n  }\n  let eventTheme = 'default';\n  let khos = null;\n  if (shCfg && shCfg.getLastRow() >= 2) {\n    const cfgData = shCfg.getDataRange().getValues();\n    for (let i = 1; i < cfgData.length; i++) {\n      const k = String(cfgData[i][0]).trim();\n      if (k === 'eventTheme') {\n        eventTheme = String(cfgData[i][1] || 'default').trim();\n      } else if (k === 'khos') {\n        try { khos = JSON.parse(String(cfgData[i][1] || '[]')); } catch (err) {} \n      }\n    }\n  }\n  return ContentService\n    .createTextOutput(JSON.stringify({ ok: true, links: links, khos: khos, eventTheme: eventTheme }))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doPost(e) {\n  try {\n    const payload = JSON.parse(e.postData.contents || '{}');\n    if (payload.password !== ADMIN_PASSWORD) {\n      return ContentService\n        .createTextOutput(JSON.stringify({ ok: false, error: 'Sai mat khau quan tri' }))\n        .setMimeType(ContentService.MimeType.JSON);\n    }\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    let shLinks = ss.getSheetByName(SHEET_LINKS);\n    if (!shLinks) shLinks = ss.insertSheet(SHEET_LINKS);\n    const links = Array.isArray(payload.links) ? payload.links : [];\n    const rows = [HEADERS];\n    links.forEach(item => {\n      rows.push([\n        item.id || '',\n        item.type || 'link',\n        item.title || '',\n        item.path || '',\n        item.logo || '',\n        item.category || 'Khac',\n        item.kho || '',\n        item.desc || '',\n        item.icon || '📄',\n        item.color || 'blue',\n        Array.isArray(item.tags) ? item.tags.join(', ') : '',\n        Boolean(item.embedLink),\n        item.newTab !== false,\n        Boolean(item.pinned),\n        Boolean(item.hidden),\n        item.showOnHome !== false,\n        item.htmlCode || ''\n      ]);\n    });\n    shLinks.clearContents();\n    shLinks.getRange(1, 1, rows.length, HEADERS.length).setValues(rows);\n\n    let shCfg = ss.getSheetByName(SHEET_CONFIG);\n    if (!shCfg) shCfg = ss.insertSheet(SHEET_CONFIG);\n    const themeVal = String(payload.eventTheme || 'default');\n    shCfg.clearContents();\n    const khosJson = JSON.stringify(Array.isArray(payload.khos) ? payload.khos : []);\n    shCfg.getRange(1, 1, 3, 3).setValues([\n      ['key', 'value', 'ghi_chu'],\n      ['eventTheme', themeVal, 'default, tet, khaigiang, nhagiao, festival, noel, muathi'],\n      ['khos', khosJson, 'Danh sach kho tu dat ten (JSON)']\n    ]);\n\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: true, count: links.length, eventTheme: themeVal }))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}";
 
     function loadScriptUrl() {
       if (APPS_SCRIPT_URL_MAC_DINH) return APPS_SCRIPT_URL_MAC_DINH;
@@ -2004,6 +2100,7 @@
           body: JSON.stringify({
             password: ADMIN_AUTH.password,
             links: state.links,
+            khos: state.khos,
             eventTheme: state.eventTheme,
             bgm: state.bgm.url && state.bgm.url.startsWith('data:audio/')
               ? null
@@ -2401,6 +2498,10 @@
             if (data.links.length > 0) {
               state.links = data.links;
               saveLinks();
+            }
+            if (Array.isArray(data.khos)) {
+              state.khos = data.khos;
+              saveKhos();
             }
             if (data.eventTheme && EVENT_THEMES[data.eventTheme]) {
               saveEventTheme(data.eventTheme);
@@ -3606,6 +3707,7 @@
 
         if (user === ADMIN_AUTH.username && pass === ADMIN_AUTH.password) {
           errEl.classList.add('hidden');
+          if (state.mobileView) state.mobileView = false;
           setAdminSession(true);
           closeLoginModal();
           renderAll();
@@ -3710,6 +3812,50 @@
       document.getElementById('btn-kho-open').addEventListener('click', openKhoModal);
       document.getElementById('btn-kho-close').addEventListener('click', closeKhoModal);
       document.getElementById('btn-kho-done').addEventListener('click', closeKhoModal);
+
+      // Tùy chỉnh tài khoản Admin modal listeners
+      function openAccountModal() {
+        document.getElementById('acc-username').value = ADMIN_AUTH.username;
+        document.getElementById('acc-password').value = '';
+        document.getElementById('acc-password-confirm').value = '';
+        document.getElementById('acc-error').classList.add('hidden');
+        document.getElementById('modal-account').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        document.getElementById('acc-username').focus();
+      }
+      function closeAccountModal() {
+        document.getElementById('modal-account').classList.add('hidden');
+      }
+      document.getElementById('btn-account-open').addEventListener('click', openAccountModal);
+      document.getElementById('btn-account-close').addEventListener('click', closeAccountModal);
+      document.getElementById('btn-account-cancel').addEventListener('click', closeAccountModal);
+      document.getElementById('form-account').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('acc-username').value.trim();
+        const p1 = document.getElementById('acc-password').value;
+        const p2 = document.getElementById('acc-password-confirm').value;
+        const err = document.getElementById('acc-error');
+        if (!u || !p1) {
+          err.textContent = 'Vui lòng nhập đầy đủ tên tài khoản và mật khẩu mới.';
+          err.classList.remove('hidden');
+          return;
+        }
+        if (p1.length < 4) {
+          err.textContent = 'Mật khẩu nên có ít nhất 4 ký tự.';
+          err.classList.remove('hidden');
+          return;
+        }
+        if (p1 !== p2) {
+          err.textContent = 'Mật khẩu xác nhận không khớp.';
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        saveAdminAuth(u, p1);
+        markUnsaved(true);
+        closeAccountModal();
+        showToast(`Đã cập nhật tài khoản Admin (${u})!`);
+      });
 
       document.getElementById('form-kho-add').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -4248,7 +4394,7 @@
       }, { passive: true });
 
       // Click backdrop to close modals
-      ['modal-link', 'modal-delete', 'modal-export', 'modal-login', 'modal-sheet', 'modal-save-apply', 'modal-bgm', 'modal-kho'].forEach(modalId => {
+      ['modal-link', 'modal-delete', 'modal-export', 'modal-login', 'modal-sheet', 'modal-save-apply', 'modal-bgm', 'modal-kho', 'modal-account'].forEach(modalId => {
         const el = document.getElementById(modalId);
         el.addEventListener('click', (e) => {
           if (e.target === el) el.classList.add('hidden');
@@ -4333,6 +4479,11 @@
         /\/\/ __KHO_CONFIG_START__[\s\S]*?\/\/ __KHO_CONFIG_END__/,
         () => `// __KHO_CONFIG_START__\n    const DANH_SACH_KHO = ${safeKhoJson};\n    // __KHO_CONFIG_END__`
       );
+      const safeAdminAuthJson = JSON.stringify({ username: ADMIN_AUTH.username, password: ADMIN_AUTH.password }, null, 2).replace(/<\/script>/gi, '<\\/script>');
+      out = out.replace(
+        /\/\/ __ADMIN_AUTH_START__[\s\S]*?\/\/ __ADMIN_AUTH_END__/,
+        () => `// __ADMIN_AUTH_START__\n    const ADMIN_AUTH = ${safeAdminAuthJson};\n    // __ADMIN_AUTH_END__`
+      );
       out = out.replace(
         /\/\/ __BGM_CONFIG_START__[\s\S]*?\/\/ __BGM_CONFIG_END__/,
         () => `// __BGM_CONFIG_START__\n    const NHAC_NEN_MAC_DINH = ${safeBgmJson};\n    // __BGM_CONFIG_END__`
@@ -4356,6 +4507,7 @@
       cleanRoot.querySelectorAll('head style:not(#app-custom-style)').forEach(el => el.remove());
       INITIAL_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + cleanRoot.outerHTML;
       state.links = loadLinks();
+      loadAdminAuth();
       state.khos = loadKhos();
       state.isAdmin = loadAdminSession();
       state.eventTheme = loadEventTheme();
