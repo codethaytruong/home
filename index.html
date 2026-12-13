@@ -1988,7 +1988,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
+          if (Array.isArray(parsed)) return parsed.map(normalizeSyncedLink);
         }
       } catch (e) { /* ignore storage errors */ }
       return DANH_SACH_LIEN_KET.map(item => ({ ...item, tags: [...(item.tags || [])] }));
@@ -2022,21 +2022,74 @@
       return state.khos.find(k => k.id === khoId) || null;
     }
 
+    function normalizeSubUrl(u) {
+      const raw = String(u || '').trim();
+      if (!raw) return '';
+      if (/^www\./i.test(raw)) return 'https://' + raw;
+      return raw;
+    }
+
     function parseSubItemsJson(raw) {
-      if (Array.isArray(raw)) return raw.filter(s => s && s.title && s.path);
+      const clean = (arr) => arr
+        .filter(x => x && String(x.title || '').trim())
+        .map(x => ({
+          icon: String(x.icon || '📂').trim() || '📂',
+          title: String(x.title || '').trim(),
+          path: normalizeSubUrl(x.path || ''),
+          desc: String(x.desc || '').trim()
+        }));
+      if (Array.isArray(raw)) return clean(raw);
       try {
         const s = String(raw || '').trim();
         if (!s) return [];
         const parsed = JSON.parse(s);
-        return Array.isArray(parsed) ? parsed.filter(x => x && x.title && x.path) : [];
+        return Array.isArray(parsed) ? clean(parsed) : [];
       } catch (e) {
         return [];
       }
     }
 
+    const CTT_META_PREFIX = '/*CTT_META*/';
+    function encodeLinkMeta(item) {
+      const subs = getSubItems(item);
+      const khoVal = String(item.kho || '').trim();
+      const showHomeVal = item.showOnHome !== false;
+      if (!khoVal && showHomeVal && subs.length === 0) return '';
+      return CTT_META_PREFIX + JSON.stringify({
+        kho: khoVal,
+        showOnHome: showHomeVal,
+        subItems: subs
+      });
+    }
+
+    function normalizeSyncedLink(item) {
+      const out = { ...item };
+      let meta = null;
+      const rawHtml = String(out.htmlCode || '');
+      if (rawHtml.startsWith(CTT_META_PREFIX)) {
+        try {
+          meta = JSON.parse(rawHtml.slice(CTT_META_PREFIX.length));
+        } catch (e) { meta = null; }
+        out.htmlCode = '';
+        out.type = 'link';
+      }
+      const directSubs = parseSubItemsJson(out.subItems);
+      const metaSubs = meta ? parseSubItemsJson(meta.subItems) : [];
+      out.subItems = directSubs.length > 0 ? directSubs : metaSubs;
+      if (!out.kho && meta && meta.kho) {
+        out.kho = String(meta.kho);
+      }
+      if (typeof out.showOnHome !== 'boolean') {
+        out.showOnHome = meta && typeof meta.showOnHome === 'boolean' ? meta.showOnHome : true;
+      } else if (out.showOnHome === true && meta && meta.showOnHome === false) {
+        out.showOnHome = false;
+      }
+      return out;
+    }
+
     function getSubItems(item) {
       return item && Array.isArray(item.subItems)
-        ? item.subItems.filter(s => s && String(s.title || '').trim() && String(s.path || '').trim())
+        ? item.subItems.filter(s => s && String(s.title || '').trim())
         : [];
     }
 
@@ -2060,21 +2113,32 @@
       descEl.textContent = item.desc || `Chọn một trong ${subs.length} mục con bên dưới`;
 
       const targetAttr = item.newTab !== false ? 'target="_blank" rel="noopener noreferrer"' : '';
-      listEl.innerHTML = subs.map((sub) => `
-        <a href="${escapeHtml(sub.path)}" ${targetAttr}
-          class="group flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-400 dark:hover:border-blue-600 hover:shadow-md transition-all">
-          <div class="w-11 h-11 rounded-xl ${theme.iconBg} ring-1 ring-slate-200/70 dark:ring-slate-700/70 flex items-center justify-center text-2xl shrink-0">
-            ${escapeHtml(sub.icon || '📂')}
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
-              ${escapeHtml(sub.title)}
-            </p>
-            ${sub.desc ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">${escapeHtml(sub.desc)}</p>` : ''}
-          </div>
-          <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all shrink-0"></i>
-        </a>
-      `).join('');
+      const rowsHtml = subs.map((sub) => {
+        const href = normalizeSubUrl(sub.path);
+        const hasLink = Boolean(href);
+        const tagOpen = hasLink
+          ? `<a href="${escapeHtml(href)}" ${targetAttr} class="group flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-400 dark:hover:border-blue-600 hover:shadow-md transition-all">`
+          : `<div class="flex items-center gap-3.5 p-3.5 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 opacity-75">`;
+        const tagClose = hasLink ? '</a>' : '</div>';
+        return `
+          ${tagOpen}
+            <div class="w-11 h-11 rounded-xl ${theme.iconBg} ring-1 ring-slate-200/70 dark:ring-slate-700/70 flex items-center justify-center text-2xl shrink-0">
+              ${escapeHtml(sub.icon || '📂')}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                ${escapeHtml(sub.title)}
+              </p>
+              ${sub.desc ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">${escapeHtml(sub.desc)}</p>` : (!hasLink ? '<p class="text-xs text-amber-600 dark:text-amber-400 mt-0.5">Chưa gắn đường dẫn</p>' : '')}
+            </div>
+            ${hasLink ? '<i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all shrink-0"></i>' : ''}
+          ${tagClose}
+        `;
+      }).join('');
+      const adminEditFooter = state.isAdmin
+        ? `<div class="pt-2 flex justify-end"><button type="button" data-submodal-edit="${escapeHtml(item.id)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-xs"><i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Chỉnh sửa mục con</span></button></div>`
+        : '';
+      listEl.innerHTML = rowsHtml + adminEditFooter;
 
       document.getElementById('modal-subitems').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
@@ -2240,8 +2304,8 @@
           pinned: Boolean(item.pinned),
           hidden: Boolean(item.hidden),
           showOnHome: item.showOnHome !== false,
-          subItems: Array.isArray(item.subItems) ? item.subItems : [],
-          htmlCode: ''
+          subItems: getSubItems(item),
+          htmlCode: encodeLinkMeta(item)
         }));
         const resp = await fetch(state.scriptUrl, {
           method: 'POST',
@@ -2652,7 +2716,7 @@
           const data = await resp.json();
           if (data && data.ok && Array.isArray(data.links)) {
             if (data.links.length > 0) {
-              state.links = data.links;
+              state.links = data.links.map(normalizeSyncedLink);
               saveLinks();
             }
             if (Array.isArray(data.khos)) {
@@ -2733,7 +2797,7 @@
         }
 
         if (loaded.length > 0) {
-          state.links = loaded;
+          state.links = loaded.map(normalizeSyncedLink);
           saveLinks();
         }
 
@@ -3046,9 +3110,14 @@
           ? itemsInKho.map(item => {
               const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
               const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+              const subs = getSubItems(item);
+              const hasSubs = subs.length > 0;
+              const openTag = hasSubs
+                ? `<button type="button" data-open-subitems="${escapeHtml(item.id)}" role="menuitem" class="w-full text-left group flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/90 transition-colors cursor-pointer">`
+                : `<a href="${escapeHtml(item.path)}" ${targetAttr} role="menuitem" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/90 transition-colors">`;
+              const closeTag = hasSubs ? '</button>' : '</a>';
               return `
-                <a href="${escapeHtml(item.path)}" ${targetAttr} role="menuitem"
-                  class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/90 transition-colors">
+                ${openTag}
                   <div class="w-10 h-10 rounded-xl ${theme.iconBg} ring-1 ring-slate-200/80 dark:ring-slate-700/80 flex items-center justify-center text-xl shrink-0 overflow-hidden">
                     ${renderAvatarInner(item)}
                   </div>
@@ -3057,11 +3126,11 @@
                       ${escapeHtml(item.title)}
                     </p>
                     <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
-                      ${escapeHtml(item.desc || item.category || '')}
+                      ${escapeHtml(hasSubs ? `${subs.length} mục con` : (item.desc || item.category || ''))}
                     </p>
                   </div>
-                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0"></i>
-                </a>
+                  <i data-lucide="${hasSubs ? 'layers' : 'arrow-up-right'}" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0"></i>
+                ${closeTag}
               `;
             }).join('')
           : `<div class="px-4 py-5 text-center text-xs text-slate-500 dark:text-slate-400">Chưa có ứng dụng nào trong kho này.</div>`;
@@ -3194,9 +3263,14 @@
       listEl.innerHTML = menuItems.map(item => {
         const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
         const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+        const subs = getSubItems(item);
+        const hasSubs = subs.length > 0;
+        const openTag = hasSubs
+          ? `<button type="button" data-open-subitems="${escapeHtml(item.id)}" role="menuitem" class="w-full text-left group flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/90 transition-colors cursor-pointer">`
+          : `<a href="${escapeHtml(item.path)}" ${targetAttr} role="menuitem" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/90 transition-colors">`;
+        const closeTag = hasSubs ? '</button>' : '</a>';
         return `
-          <a href="${escapeHtml(item.path)}" ${targetAttr} role="menuitem"
-            class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/90 transition-colors">
+          ${openTag}
             <div class="w-10 h-10 rounded-xl ${theme.iconBg} ring-1 ring-slate-200/80 dark:ring-slate-700/80 flex items-center justify-center text-xl shrink-0 overflow-hidden">
               ${renderAvatarInner(item)}
             </div>
@@ -3208,15 +3282,15 @@
               </div>
               <div class="flex items-center gap-1.5 mt-0.5">
                 <span class="inline-block px-1.5 py-0.5 text-[10px] font-semibold rounded-md border shrink-0 ${theme.badge}">
-                  ${escapeHtml(item.category)}
+                  ${escapeHtml(hasSubs ? `${subs.length} mục con` : item.category)}
                 </span>
                 <span class="text-xs text-slate-500 dark:text-slate-400 truncate">
                   ${escapeHtml(item.desc || '')}
                 </span>
               </div>
             </div>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0 transition-colors"></i>
-          </a>
+            <i data-lucide="${hasSubs ? 'layers' : 'arrow-up-right'}" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0 transition-colors"></i>
+          ${closeTag}
         `;
       }).join('');
     }
@@ -3410,11 +3484,10 @@
             </div>
 
             <div class="flex justify-end pt-1 mt-auto">
-              <a href="${escapeHtml(item.path)}" ${targetAttr}
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}">
-                <span>Mở trang</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
+              ${subCount > 0
+                ? `<button type="button" data-open-subitems="${escapeHtml(item.id)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}"><span>Xem ${subCount} mục con</span><i data-lucide="layers" class="w-3.5 h-3.5"></i></button>`
+                : `<a href="${escapeHtml(item.path)}" ${targetAttr} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}"><span>Mở trang</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`
+              }
             </div>
           </div>
         </article>
@@ -3499,11 +3572,10 @@
               class="p-2 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
-            <a href="${escapeHtml(item.path)}" ${targetAttr}
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}">
-              <span>Mở</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+            ${subCount > 0
+              ? `<button type="button" data-open-subitems="${escapeHtml(item.id)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}"><span>${subCount} mục</span><i data-lucide="layers" class="w-3.5 h-3.5"></i></button>`
+              : `<a href="${escapeHtml(item.path)}" ${targetAttr} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors ${theme.btn}"><span>Mở</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`
+            }
           </div>
         </article>
       `;
@@ -3638,9 +3710,14 @@
         const renderMobileSubRow = (item) => {
           const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
           const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+          const subs = getSubItems(item);
+          const hasSubs = subs.length > 0;
+          const openTag = hasSubs
+            ? `<button type="button" data-open-subitems="${escapeHtml(item.id)}" class="w-full text-left group flex items-center gap-3 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors cursor-pointer">`
+            : `<a href="${escapeHtml(item.path)}" ${targetAttr} class="group flex items-center gap-3 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors">`;
+          const closeTag = hasSubs ? '</button>' : '</a>';
           return `
-            <a href="${escapeHtml(item.path)}" ${targetAttr}
-              class="group flex items-center gap-3 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
+            ${openTag}
               <div class="w-10 h-10 rounded-xl ${theme.iconBg} ring-1 ring-slate-200/80 dark:ring-slate-700/80 flex items-center justify-center text-xl shrink-0 overflow-hidden">
                 ${renderAvatarInner(item)}
               </div>
@@ -3649,11 +3726,11 @@
                   ${escapeHtml(item.title)}
                 </p>
                 <span class="inline-block mt-0.5 px-1.5 py-0.5 text-[10px] font-semibold rounded-md border ${theme.badge}">
-                  ${escapeHtml(item.category)}
+                  ${escapeHtml(hasSubs ? `${subs.length} mục con ▾` : item.category)}
                 </span>
               </div>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0"></i>
-            </a>
+              <i data-lucide="${hasSubs ? 'layers' : 'arrow-up-right'}" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0"></i>
+            ${closeTag}
           `;
         };
         const groupedHtml = [];
@@ -3740,18 +3817,22 @@
       const list = document.getElementById('subitems-list');
       if (!list) return;
       const row = document.createElement('div');
-      row.className = 'subitem-row grid grid-cols-12 gap-1.5 items-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700';
+      row.className = 'subitem-row space-y-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xs';
       row.innerHTML = `
-        <input type="text" data-sub-icon maxlength="4" value="${escapeHtml(sub.icon || '📂')}" title="Biểu tượng"
-          class="col-span-2 px-1.5 py-1.5 text-center text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
-        <input type="text" data-sub-title value="${escapeHtml(sub.title || '')}" placeholder="Tên mục con (VD: Lớp 10)"
-          class="col-span-4 px-2 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
-        <input type="text" data-sub-path value="${escapeHtml(sub.path || '')}" placeholder="Link URL / file HTML"
-          class="col-span-5 px-2 py-1.5 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
-        <button type="button" data-sub-remove title="Xóa mục con"
-          class="col-span-1 p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <div class="flex items-center gap-2">
+          <input type="text" data-sub-icon maxlength="4" value="${escapeHtml(sub.icon || '📂')}" title="Biểu tượng"
+            class="w-11 shrink-0 px-1.5 py-1.5 text-center text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <input type="text" data-sub-title value="${escapeHtml(sub.title || '')}" placeholder="Tên mục con (VD: Lớp 10)"
+            class="flex-1 min-w-0 px-2.5 py-1.5 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <button type="button" data-sub-remove title="Xóa mục con"
+            class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center shrink-0">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div>
+          <input type="text" data-sub-path value="${escapeHtml(sub.path || '')}" placeholder="Dán đường dẫn / Link URL (https://... hoặc file.html)"
+            class="w-full px-2.5 py-1.5 text-xs sm:text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+        </div>
       `;
       list.appendChild(row);
       if (window.lucide) lucide.createIcons();
@@ -3772,8 +3853,8 @@
         const icon = (row.querySelector('[data-sub-icon]')?.value || '').trim() || '📂';
         const title = (row.querySelector('[data-sub-title]')?.value || '').trim();
         const pathVal = (row.querySelector('[data-sub-path]')?.value || '').trim();
-        if (title && pathVal) {
-          out.push({ icon, title, path: pathVal });
+        if (title) {
+          out.push({ icon, title, path: normalizeSubUrl(pathVal) });
         }
       });
       return out;
@@ -4304,9 +4385,18 @@
       });
       document.getElementById('btn-subitems-close').addEventListener('click', closeSubItemsModal);
       document.addEventListener('click', (e) => {
+        const editSubBtn = e.target.closest('[data-submodal-edit]');
+        if (editSubBtn) {
+          const targetId = editSubBtn.getAttribute('data-submodal-edit');
+          closeSubItemsModal();
+          openLinkModal(targetId);
+          return;
+        }
         const trigger = e.target.closest('[data-open-subitems]');
         if (trigger) {
           e.preventDefault();
+          closeAllKhoDropdowns();
+          closeMoreAppsMenu();
           openSubItemsModal(trigger.getAttribute('data-open-subitems'));
         }
       });
