@@ -1021,9 +1021,9 @@
 
         <div>
           <label for="field-path" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-            Đường dẫn file HTML trên GitHub hoặc Link URL <span class="text-rose-500">*</span>
+            Đường dẫn file HTML hoặc Link URL <span class="text-xs font-normal text-slate-400">(để trống nếu dùng Mục con bên dưới)</span>
           </label>
-          <input id="field-path" type="text" required placeholder="VD: toan12/oxyz.html hoặc https://codethaytruong.github.io/..."
+          <input id="field-path" type="text" placeholder="VD: toan12/oxyz.html hoặc https://codethaytruong.github.io/..."
             class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Dùng đường dẫn thư mục con trong kho GitHub (vd: <code class="font-mono">toan12/bai1.html</code>) hoặc dán link web bất kỳ.
@@ -1109,6 +1109,27 @@
           </div>
         </div>
 
+        <!-- Mục con (VD: Video Giải Toán -> Lớp 10 / Lớp 11 / Lớp 12) -->
+        <div class="rounded-2xl border border-sky-200/80 dark:border-sky-900/70 bg-sky-50/60 dark:bg-sky-950/30 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                <i data-lucide="git-branch" class="w-4 h-4 text-sky-600 dark:text-sky-400"></i>
+                <span>Mục con (tùy chọn)</span>
+              </p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Khi có mục con, bấm vào thẻ chính sẽ hiện bảng chọn các mục con (VD: Lớp 10, Lớp 11, Lớp 12)</p>
+            </div>
+            <button id="btn-add-subitem" type="button"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-sky-600 hover:bg-sky-700 text-white shrink-0 transition-colors">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Thêm mục con</span>
+            </button>
+          </div>
+          <div id="subitems-list" class="space-y-2">
+            <!-- Dynamic sub-item rows -->
+          </div>
+        </div>
+
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1">
           <label class="inline-flex items-center gap-2 text-sm font-medium text-indigo-700 dark:text-indigo-300 cursor-pointer">
             <input id="field-show-home" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
@@ -1139,6 +1160,29 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal: Chọn Mục con của ứng dụng (User & Mobile) -->
+  <div id="modal-subitems" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div id="subitems-modal-bar" class="h-1.5 w-full bg-gradient-to-r from-blue-600 to-indigo-600"></div>
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="subitems-modal-avatar" class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 ring-1 ring-slate-200/80 dark:ring-slate-700/80 flex items-center justify-center text-2xl shrink-0 overflow-hidden"></div>
+          <div class="min-w-0">
+            <h3 id="subitems-modal-title" class="text-base font-bold text-slate-900 dark:text-white leading-snug truncate">Chọn mục</h3>
+            <p id="subitems-modal-desc" class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2"></p>
+          </div>
+        </div>
+        <button id="btn-subitems-close" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="subitems-modal-list" class="p-4 space-y-2.5 max-h-[68vh] overflow-y-auto">
+        <!-- Rendered dynamically -->
+      </div>
     </div>
   </div>
 
@@ -1621,6 +1665,24 @@
     // __LINKS_CONFIG_START__
     const DANH_SACH_LIEN_KET = [
       {
+        id: 'video-giai-toan',
+        title: 'Video Giải Toán',
+        path: '',
+        category: 'Toán THPT',
+        desc: 'Kho video hướng dẫn giải bài tập và ôn thi Toán THPT theo từng khối lớp 10, 11, 12.',
+        icon: '🎬',
+        color: 'rose',
+        tags: ['Video', 'Giải Toán', 'Lớp 10', 'Lớp 11', 'Lớp 12'],
+        newTab: true,
+        pinned: true,
+        showOnHome: true,
+        subItems: [
+          { icon: '📘', title: 'Toán Lớp 10', path: 'https://www.youtube.com/', desc: 'Video bài giảng & giải bài tập Toán 10' },
+          { icon: '📗', title: 'Toán Lớp 11', path: 'https://www.youtube.com/', desc: 'Video bài giảng & giải bài tập Toán 11' },
+          { icon: '📕', title: 'Toán Lớp 12', path: 'https://www.youtube.com/', desc: 'Video ôn thi tốt nghiệp & giải bài tập Toán 12' }
+        ]
+      },
+      {
         id: 'toan12-ch2-oxyz',
         title: 'Mô phỏng 3D Toán 12 — Chương 2 (Oxyz)',
         path: 'toan12/chuong2/mophong-oxyz.html',
@@ -1960,6 +2022,68 @@
       return state.khos.find(k => k.id === khoId) || null;
     }
 
+    function parseSubItemsJson(raw) {
+      if (Array.isArray(raw)) return raw.filter(s => s && s.title && s.path);
+      try {
+        const s = String(raw || '').trim();
+        if (!s) return [];
+        const parsed = JSON.parse(s);
+        return Array.isArray(parsed) ? parsed.filter(x => x && x.title && x.path) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function getSubItems(item) {
+      return item && Array.isArray(item.subItems)
+        ? item.subItems.filter(s => s && String(s.title || '').trim() && String(s.path || '').trim())
+        : [];
+    }
+
+    function openSubItemsModal(itemId) {
+      const item = state.links.find(l => l.id === itemId);
+      if (!item) return;
+      const subs = getSubItems(item);
+      if (subs.length === 0) return;
+
+      const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
+      const bar = document.getElementById('subitems-modal-bar');
+      const avatar = document.getElementById('subitems-modal-avatar');
+      const titleEl = document.getElementById('subitems-modal-title');
+      const descEl = document.getElementById('subitems-modal-desc');
+      const listEl = document.getElementById('subitems-modal-list');
+
+      bar.className = `h-1.5 w-full bg-gradient-to-r ${theme.bar}`;
+      avatar.className = `w-12 h-12 rounded-2xl ${theme.iconBg} ring-1 ring-slate-200/80 dark:ring-slate-700/80 flex items-center justify-center text-2xl shrink-0 overflow-hidden`;
+      avatar.innerHTML = renderAvatarInner(item);
+      titleEl.textContent = item.title;
+      descEl.textContent = item.desc || `Chọn một trong ${subs.length} mục con bên dưới`;
+
+      const targetAttr = item.newTab !== false ? 'target="_blank" rel="noopener noreferrer"' : '';
+      listEl.innerHTML = subs.map((sub) => `
+        <a href="${escapeHtml(sub.path)}" ${targetAttr}
+          class="group flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-400 dark:hover:border-blue-600 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl ${theme.iconBg} ring-1 ring-slate-200/70 dark:ring-slate-700/70 flex items-center justify-center text-2xl shrink-0">
+            ${escapeHtml(sub.icon || '📂')}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+              ${escapeHtml(sub.title)}
+            </p>
+            ${sub.desc ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">${escapeHtml(sub.desc)}</p>` : ''}
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+        </a>
+      `).join('');
+
+      document.getElementById('modal-subitems').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSubItemsModal() {
+      document.getElementById('modal-subitems').classList.add('hidden');
+    }
+
     function loadAdminAuth() {
       try {
         const raw = localStorage.getItem(ADMIN_AUTH_KEY);
@@ -2073,7 +2197,7 @@
       }
     }
 
-    const APPS_SCRIPT_TEMPLATE = "const ADMIN_PASSWORD = 'codethaytruong';\nconst SHEET_LINKS = 'Danh_Sach_HTML';\nconst SHEET_CONFIG = 'Cau_Hinh';\nconst HEADERS = ['id','type','title','path','logo','category','kho','desc','icon','color','tags','embedLink','newTab','pinned','hidden','showOnHome','htmlCode'];\n\nfunction doGet(e) {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  const shLinks = ss.getSheetByName(SHEET_LINKS);\n  const shCfg = ss.getSheetByName(SHEET_CONFIG);\n  const links = [];\n  if (shLinks && shLinks.getLastRow() >= 2) {\n    const data = shLinks.getDataRange().getValues();\n    const hdr = data[0].map(h => String(h || '').trim().toLowerCase());\n    const col = (row, name) => {\n      const i = hdr.indexOf(name.toLowerCase());\n      return i !== -1 ? row[i] : '';\n    };\n    const toBool = (v, def) => {\n      if (typeof v === 'boolean') return v;\n      const s = String(v || '').trim().toLowerCase();\n      if (s === 'true' || s === '1' || s === 'yes') return true;\n      if (s === 'false' || s === '0' || s === 'no') return false;\n      return def;\n    };\n    for (let r = 1; r < data.length; r++) {\n      const row = data[r];\n      const title = String(col(row, 'title') || '').trim();\n      const path = String(col(row, 'path') || '').trim();\n      if (!title && !path) continue;\n      const htmlCode = String(col(row, 'htmlCode') || '');\n      const typeVal = htmlCode ? 'html' : (String(col(row, 'type') || '').trim() === 'html' ? 'html' : 'link');\n      const tagsRaw = String(col(row, 'tags') || '');\n      links.push({\n        id: String(col(row, 'id') || ('row-' + r)),\n        type: typeVal,\n        title: title || 'Chua dat ten',\n        path: path,\n        logo: String(col(row, 'logo') || '').trim(),\n        category: String(col(row, 'category') || 'Khac').trim(),\n        kho: String(col(row, 'kho') || '').trim(),\n        desc: String(col(row, 'desc') || '').trim(),\n        icon: String(col(row, 'icon') || '📄').trim(),\n        color: String(col(row, 'color') || 'blue').trim(),\n        tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [],\n        embedLink: toBool(col(row, 'embedLink'), true),\n        newTab: toBool(col(row, 'newTab'), true),\n        pinned: toBool(col(row, 'pinned'), false),\n        hidden: toBool(col(row, 'hidden'), false),\n        showOnHome: toBool(col(row, 'showOnHome'), true),\n        htmlCode: htmlCode\n      });\n    }\n  }\n  let eventTheme = 'default';\n  let khos = null;\n  if (shCfg && shCfg.getLastRow() >= 2) {\n    const cfgData = shCfg.getDataRange().getValues();\n    for (let i = 1; i < cfgData.length; i++) {\n      const k = String(cfgData[i][0]).trim();\n      if (k === 'eventTheme') {\n        eventTheme = String(cfgData[i][1] || 'default').trim();\n      } else if (k === 'khos') {\n        try { khos = JSON.parse(String(cfgData[i][1] || '[]')); } catch (err) {} \n      }\n    }\n  }\n  return ContentService\n    .createTextOutput(JSON.stringify({ ok: true, links: links, khos: khos, eventTheme: eventTheme }))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doPost(e) {\n  try {\n    const payload = JSON.parse(e.postData.contents || '{}');\n    if (payload.password !== ADMIN_PASSWORD) {\n      return ContentService\n        .createTextOutput(JSON.stringify({ ok: false, error: 'Sai mat khau quan tri' }))\n        .setMimeType(ContentService.MimeType.JSON);\n    }\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    let shLinks = ss.getSheetByName(SHEET_LINKS);\n    if (!shLinks) shLinks = ss.insertSheet(SHEET_LINKS);\n    const links = Array.isArray(payload.links) ? payload.links : [];\n    const rows = [HEADERS];\n    links.forEach(item => {\n      rows.push([\n        item.id || '',\n        item.type || 'link',\n        item.title || '',\n        item.path || '',\n        item.logo || '',\n        item.category || 'Khac',\n        item.kho || '',\n        item.desc || '',\n        item.icon || '📄',\n        item.color || 'blue',\n        Array.isArray(item.tags) ? item.tags.join(', ') : '',\n        Boolean(item.embedLink),\n        item.newTab !== false,\n        Boolean(item.pinned),\n        Boolean(item.hidden),\n        item.showOnHome !== false,\n        item.htmlCode || ''\n      ]);\n    });\n    shLinks.clearContents();\n    shLinks.getRange(1, 1, rows.length, HEADERS.length).setValues(rows);\n\n    let shCfg = ss.getSheetByName(SHEET_CONFIG);\n    if (!shCfg) shCfg = ss.insertSheet(SHEET_CONFIG);\n    const themeVal = String(payload.eventTheme || 'default');\n    shCfg.clearContents();\n    const khosJson = JSON.stringify(Array.isArray(payload.khos) ? payload.khos : []);\n    shCfg.getRange(1, 1, 3, 3).setValues([\n      ['key', 'value', 'ghi_chu'],\n      ['eventTheme', themeVal, 'default, tet, khaigiang, nhagiao, festival, noel, muathi'],\n      ['khos', khosJson, 'Danh sach kho tu dat ten (JSON)']\n    ]);\n\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: true, count: links.length, eventTheme: themeVal }))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}";
+    const APPS_SCRIPT_TEMPLATE = "const ADMIN_PASSWORD = 'codethaytruong';\nconst SHEET_LINKS = 'Danh_Sach_HTML';\nconst SHEET_CONFIG = 'Cau_Hinh';\nconst HEADERS = ['id','type','title','path','logo','category','kho','desc','icon','color','tags','embedLink','newTab','pinned','hidden','showOnHome','subItems','htmlCode'];\n\nfunction doGet(e) {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  const shLinks = ss.getSheetByName(SHEET_LINKS);\n  const shCfg = ss.getSheetByName(SHEET_CONFIG);\n  const links = [];\n  if (shLinks && shLinks.getLastRow() >= 2) {\n    const data = shLinks.getDataRange().getValues();\n    const hdr = data[0].map(h => String(h || '').trim().toLowerCase());\n    const col = (row, name) => {\n      const i = hdr.indexOf(name.toLowerCase());\n      return i !== -1 ? row[i] : '';\n    };\n    const toBool = (v, def) => {\n      if (typeof v === 'boolean') return v;\n      const s = String(v || '').trim().toLowerCase();\n      if (s === 'true' || s === '1' || s === 'yes') return true;\n      if (s === 'false' || s === '0' || s === 'no') return false;\n      return def;\n    };\n    for (let r = 1; r < data.length; r++) {\n      const row = data[r];\n      const title = String(col(row, 'title') || '').trim();\n      const path = String(col(row, 'path') || '').trim();\n      if (!title && !path) continue;\n      const htmlCode = String(col(row, 'htmlCode') || '');\n      const typeVal = htmlCode ? 'html' : (String(col(row, 'type') || '').trim() === 'html' ? 'html' : 'link');\n      const tagsRaw = String(col(row, 'tags') || '');\n      links.push({\n        id: String(col(row, 'id') || ('row-' + r)),\n        type: typeVal,\n        title: title || 'Chua dat ten',\n        path: path,\n        logo: String(col(row, 'logo') || '').trim(),\n        category: String(col(row, 'category') || 'Khac').trim(),\n        kho: String(col(row, 'kho') || '').trim(),\n        desc: String(col(row, 'desc') || '').trim(),\n        icon: String(col(row, 'icon') || '📄').trim(),\n        color: String(col(row, 'color') || 'blue').trim(),\n        tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [],\n        embedLink: toBool(col(row, 'embedLink'), true),\n        newTab: toBool(col(row, 'newTab'), true),\n        pinned: toBool(col(row, 'pinned'), false),\n        hidden: toBool(col(row, 'hidden'), false),\n        showOnHome: toBool(col(row, 'showOnHome'), true),\n        subItems: (function(){ try { const raw = String(col(row, 'subItems') || '').trim(); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch(e) { return []; } })(),\n        htmlCode: htmlCode\n      });\n    }\n  }\n  let eventTheme = 'default';\n  let khos = null;\n  if (shCfg && shCfg.getLastRow() >= 2) {\n    const cfgData = shCfg.getDataRange().getValues();\n    for (let i = 1; i < cfgData.length; i++) {\n      const k = String(cfgData[i][0]).trim();\n      if (k === 'eventTheme') {\n        eventTheme = String(cfgData[i][1] || 'default').trim();\n      } else if (k === 'khos') {\n        try { khos = JSON.parse(String(cfgData[i][1] || '[]')); } catch (err) {} \n      }\n    }\n  }\n  return ContentService\n    .createTextOutput(JSON.stringify({ ok: true, links: links, khos: khos, eventTheme: eventTheme }))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doPost(e) {\n  try {\n    const payload = JSON.parse(e.postData.contents || '{}');\n    if (payload.password !== ADMIN_PASSWORD) {\n      return ContentService\n        .createTextOutput(JSON.stringify({ ok: false, error: 'Sai mat khau quan tri' }))\n        .setMimeType(ContentService.MimeType.JSON);\n    }\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    let shLinks = ss.getSheetByName(SHEET_LINKS);\n    if (!shLinks) shLinks = ss.insertSheet(SHEET_LINKS);\n    const links = Array.isArray(payload.links) ? payload.links : [];\n    const rows = [HEADERS];\n    links.forEach(item => {\n      rows.push([\n        item.id || '',\n        item.type || 'link',\n        item.title || '',\n        item.path || '',\n        item.logo || '',\n        item.category || 'Khac',\n        item.kho || '',\n        item.desc || '',\n        item.icon || '📄',\n        item.color || 'blue',\n        Array.isArray(item.tags) ? item.tags.join(', ') : '',\n        Boolean(item.embedLink),\n        item.newTab !== false,\n        Boolean(item.pinned),\n        Boolean(item.hidden),\n        item.showOnHome !== false,\n        Array.isArray(item.subItems) && item.subItems.length ? JSON.stringify(item.subItems) : '',\n        item.htmlCode || ''\n      ]);\n    });\n    shLinks.clearContents();\n    shLinks.getRange(1, 1, rows.length, HEADERS.length).setValues(rows);\n\n    let shCfg = ss.getSheetByName(SHEET_CONFIG);\n    if (!shCfg) shCfg = ss.insertSheet(SHEET_CONFIG);\n    const themeVal = String(payload.eventTheme || 'default');\n    shCfg.clearContents();\n    const khosJson = JSON.stringify(Array.isArray(payload.khos) ? payload.khos : []);\n    shCfg.getRange(1, 1, 3, 3).setValues([\n      ['key', 'value', 'ghi_chu'],\n      ['eventTheme', themeVal, 'default, tet, khaigiang, nhagiao, festival, noel, muathi'],\n      ['khos', khosJson, 'Danh sach kho tu dat ten (JSON)']\n    ]);\n\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: true, count: links.length, eventTheme: themeVal }))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}";
 
     function loadScriptUrl() {
       if (APPS_SCRIPT_URL_MAC_DINH) return APPS_SCRIPT_URL_MAC_DINH;
@@ -2116,6 +2240,7 @@
           pinned: Boolean(item.pinned),
           hidden: Boolean(item.hidden),
           showOnHome: item.showOnHome !== false,
+          subItems: Array.isArray(item.subItems) ? item.subItems : [],
           htmlCode: ''
         }));
         const resp = await fetch(state.scriptUrl, {
@@ -2602,7 +2727,8 @@
             newTab: parseBool(getCol(r, 'newtab'), true),
             pinned: parseBool(getCol(r, 'pinned'), false),
             hidden: parseBool(getCol(r, 'hidden'), false),
-            showOnHome: parseBool(getCol(r, 'showonhome'), true)
+            showOnHome: parseBool(getCol(r, 'showonhome'), true),
+            subItems: parseSubItemsJson(getCol(r, 'subitems'))
           });
         }
 
@@ -3142,11 +3268,21 @@
     // SIMPLE, CLEAN USER CARD (Logo lớn bên trái, nội dung chữ bên phải; bấm bất kỳ đâu để mở link!)
     function renderUserCard(item) {
       const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
+      const subs = getSubItems(item);
+      const hasSubs = subs.length > 0;
       const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+      const openTag = hasSubs
+        ? `<button type="button" data-open-subitems="${escapeHtml(item.id)}" class="card-hover group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 overflow-hidden focus:outline-none focus:ring-2 focus:ring-blue-500 text-left w-full cursor-pointer">`
+        : `<a href="${escapeHtml(item.path)}" ${targetAttr} class="card-hover group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 overflow-hidden focus:outline-none focus:ring-2 focus:ring-blue-500">`;
+      const closeTag = hasSubs ? '</button>' : '</a>';
+      const ctaText = hasSubs ? `Chọn ${subs.length} mục con` : 'Mở ngay';
+      const ctaIcon = hasSubs ? 'layers' : 'arrow-right';
+      const subPill = hasSubs
+        ? `<span class="inline-block px-2 py-0.5 text-[11px] font-semibold rounded-full bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">${subs.length} mục</span>`
+        : '';
 
       return `
-        <a href="${escapeHtml(item.path)}" ${targetAttr}
-          class="card-hover group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 overflow-hidden focus:outline-none focus:ring-2 focus:ring-blue-500">
+        ${openTag}
           <div class="h-1.5 w-full bg-gradient-to-r ${theme.bar}"></div>
           <div class="p-4 sm:p-5 flex-1 flex items-center gap-4 sm:gap-5 text-left w-full">
             <!-- Large App Logo on the Left -->
@@ -3156,10 +3292,11 @@
 
             <!-- Text & Content on the Right -->
             <div class="flex-1 min-w-0 flex flex-col h-full">
-              <div class="mb-1.5">
+              <div class="mb-1.5 flex items-center flex-wrap gap-1.5">
                 <span class="inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded-full border ${theme.badge}">
                   ${escapeHtml(item.category)}
                 </span>
+                ${subPill}
               </div>
 
               <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug mb-1.5">
@@ -3171,12 +3308,12 @@
               </p>
 
               <div class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold ${theme.linkText} mt-auto">
-                <span>Mở ngay</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                <span>${ctaText}</span>
+                <i data-lucide="${ctaIcon}" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
           </div>
-        </a>
+        ${closeTag}
       `;
     }
 
@@ -3204,6 +3341,10 @@
       const khoBadge = khoObj
         ? `<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 shrink-0">${escapeHtml((khoObj.icon || '📦') + ' ' + khoObj.name)}</span>`
         : '';
+      const subCount = getSubItems(item).length;
+      const subBadge = subCount > 0
+        ? `<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 shrink-0">${subCount} mục con</span>`
+        : '';
       const menuBadge = !onHome
         ? '<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 shrink-0">Menu trên</span>'
         : '';
@@ -3220,6 +3361,7 @@
                 <span class="px-2.5 py-1 text-xs font-semibold rounded-lg border truncate ${theme.badge}">
                   ${escapeHtml(item.category)}
                 </span>
+                ${subBadge}
                 ${khoBadge}
                 ${menuBadge}
                 ${hiddenBadge}
@@ -3303,6 +3445,10 @@
       const khoBadge = khoObj
         ? `<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300">${escapeHtml((khoObj.icon || '📦') + ' ' + khoObj.name)}</span>`
         : '';
+      const subCount = getSubItems(item).length;
+      const subBadge = subCount > 0
+        ? `<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300">${subCount} mục con</span>`
+        : '';
       const menuBadge = !onHome
         ? '<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">Menu trên</span>'
         : '';
@@ -3317,6 +3463,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</h3>
                 <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md border ${theme.badge}">${escapeHtml(item.category)}</span>
+                ${subBadge}
                 ${khoBadge}
                 ${menuBadge}
                 ${hiddenBadge}
@@ -3449,12 +3596,18 @@
 
         gridEl.innerHTML = mainApps.map(item => {
           const theme = COLOR_STYLES[item.color] || COLOR_STYLES.blue;
+          const subs = getSubItems(item);
+          const hasSubs = subs.length > 0;
           const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+          const openTag = hasSubs
+            ? `<button type="button" data-open-subitems="${escapeHtml(item.id)}" class="card-hover group aspect-square flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 overflow-hidden active:scale-[0.98] transition-all cursor-pointer w-full">`
+            : `<a href="${escapeHtml(item.path)}" ${targetAttr} class="card-hover group aspect-square flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 overflow-hidden active:scale-[0.98] transition-all">`;
+          const closeTag = hasSubs ? '</button>' : '</a>';
+          const badgeLabel = hasSubs ? `${subs.length} mục con ▾` : item.category;
           return `
-            <a href="${escapeHtml(item.path)}" ${targetAttr}
-              class="card-hover group aspect-square flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 overflow-hidden active:scale-[0.98] transition-all">
+            ${openTag}
               <div class="h-1.5 w-full bg-gradient-to-r ${theme.bar} shrink-0"></div>
-              <div class="flex-1 p-3 flex flex-col items-center justify-center text-center gap-2 min-h-0">
+              <div class="flex-1 p-3 flex flex-col items-center justify-center text-center gap-2 min-h-0 w-full">
                 <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl ${theme.iconBg} ring-1 ring-slate-200/80 dark:ring-slate-700/80 flex items-center justify-center text-3xl sm:text-4xl shrink-0 overflow-hidden shadow-xs group-hover:scale-105 transition-transform">
                   ${renderAvatarInner(item)}
                 </div>
@@ -3462,10 +3615,10 @@
                   ${escapeHtml(item.title)}
                 </h3>
                 <span class="inline-block px-2 py-0.5 text-[10px] font-semibold rounded-full border max-w-full truncate ${theme.badge}">
-                  ${escapeHtml(item.category)}
+                  ${escapeHtml(badgeLabel)}
                 </span>
               </div>
-            </a>
+            ${closeTag}
           `;
         }).join('');
       }
@@ -3583,6 +3736,49 @@
     }
 
     // Modal Handlers
+    function addSubItemRow(sub = {}) {
+      const list = document.getElementById('subitems-list');
+      if (!list) return;
+      const row = document.createElement('div');
+      row.className = 'subitem-row grid grid-cols-12 gap-1.5 items-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700';
+      row.innerHTML = `
+        <input type="text" data-sub-icon maxlength="4" value="${escapeHtml(sub.icon || '📂')}" title="Biểu tượng"
+          class="col-span-2 px-1.5 py-1.5 text-center text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+        <input type="text" data-sub-title value="${escapeHtml(sub.title || '')}" placeholder="Tên mục con (VD: Lớp 10)"
+          class="col-span-4 px-2 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+        <input type="text" data-sub-path value="${escapeHtml(sub.path || '')}" placeholder="Link URL / file HTML"
+          class="col-span-5 px-2 py-1.5 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+        <button type="button" data-sub-remove title="Xóa mục con"
+          class="col-span-1 p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      `;
+      list.appendChild(row);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSubItemsEditor(subItems = []) {
+      const list = document.getElementById('subitems-list');
+      if (!list) return;
+      list.innerHTML = '';
+      const arr = Array.isArray(subItems) ? subItems : [];
+      arr.forEach(sub => addSubItemRow(sub));
+    }
+
+    function collectSubItemsFromEditor() {
+      const rows = document.querySelectorAll('#subitems-list .subitem-row');
+      const out = [];
+      rows.forEach(row => {
+        const icon = (row.querySelector('[data-sub-icon]')?.value || '').trim() || '📂';
+        const title = (row.querySelector('[data-sub-title]')?.value || '').trim();
+        const pathVal = (row.querySelector('[data-sub-path]')?.value || '').trim();
+        if (title && pathVal) {
+          out.push({ icon, title, path: pathVal });
+        }
+      });
+      return out;
+    }
+
     function openLinkModal(editId = null) {
       const modal = document.getElementById('modal-link');
       const titleEl = document.getElementById('modal-link-title');
@@ -3607,6 +3803,7 @@
         document.getElementById('field-pinned').checked = Boolean(item.pinned);
         document.getElementById('field-hidden').checked = Boolean(item.hidden);
         document.getElementById('field-show-home').checked = isOnHome(item);
+        renderSubItemsEditor(getSubItems(item));
       } else {
         titleEl.textContent = 'Thêm liên kết ứng dụng mới';
         document.getElementById('field-id').value = '';
@@ -3615,6 +3812,7 @@
         document.getElementById('field-newtab').checked = true;
         document.getElementById('field-hidden').checked = false;
         document.getElementById('field-show-home').checked = true;
+        renderSubItemsEditor([]);
         populateKhoSelect(state.activeKho !== 'home' && state.activeKho !== 'all' ? state.activeKho : '');
       }
 
@@ -3820,7 +4018,7 @@
         }
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeAllKhoDropdowns();
+        if (e.key === 'Escape') { closeAllKhoDropdowns(); closeSubItemsModal(); }
       });
 
       // Quản lý Kho modal listeners
@@ -4096,6 +4294,22 @@
       document.getElementById('btn-empty-add').addEventListener('click', () => openLinkModal());
       document.getElementById('btn-modal-link-close').addEventListener('click', closeLinkModal);
       document.getElementById('btn-modal-link-cancel').addEventListener('click', closeLinkModal);
+      document.getElementById('btn-add-subitem').addEventListener('click', () => addSubItemRow({ icon: '📂' }));
+      document.getElementById('subitems-list').addEventListener('click', (e) => {
+        const rm = e.target.closest('[data-sub-remove]');
+        if (rm) {
+          const row = rm.closest('.subitem-row');
+          if (row) row.remove();
+        }
+      });
+      document.getElementById('btn-subitems-close').addEventListener('click', closeSubItemsModal);
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-open-subitems]');
+        if (trigger) {
+          e.preventDefault();
+          openSubItemsModal(trigger.getAttribute('data-open-subitems'));
+        }
+      });
 
       // Live Logo Preview in Modal
       document.getElementById('field-logo').addEventListener('input', updateLogoPreview);
@@ -4119,9 +4333,10 @@
         const pinned = document.getElementById('field-pinned').checked;
         const hidden = document.getElementById('field-hidden').checked;
         const showOnHome = document.getElementById('field-show-home').checked;
+        const subItems = collectSubItemsFromEditor();
 
-        if (!title || !path) {
-          showToast('Vui lòng nhập đầy đủ Tên hiển thị và Đường dẫn.', 'error');
+        if (!title || (!path && subItems.length === 0)) {
+          showToast('Vui lòng nhập Tên hiển thị và Đường dẫn (hoặc thêm ít nhất 1 mục con).', 'error');
           return;
         }
 
@@ -4141,7 +4356,8 @@
           newTab,
           pinned,
           hidden,
-          showOnHome
+          showOnHome,
+          subItems
         };
 
         if (id) {
@@ -4372,7 +4588,8 @@
             newTab: item.newTab !== false,
             pinned: Boolean(item.pinned),
             hidden: Boolean(item.hidden),
-            showOnHome: item.showOnHome !== false
+            showOnHome: item.showOnHome !== false,
+            subItems: parseSubItemsJson(item.subItems)
           }));
           saveLinks();
           closeExportModal();
@@ -4409,7 +4626,7 @@
       }, { passive: true });
 
       // Click backdrop to close modals
-      ['modal-link', 'modal-delete', 'modal-export', 'modal-login', 'modal-sheet', 'modal-save-apply', 'modal-bgm', 'modal-kho', 'modal-account'].forEach(modalId => {
+      ['modal-link', 'modal-delete', 'modal-export', 'modal-login', 'modal-sheet', 'modal-save-apply', 'modal-bgm', 'modal-kho', 'modal-account', 'modal-subitems'].forEach(modalId => {
         const el = document.getElementById(modalId);
         el.addEventListener('click', (e) => {
           if (e.target === el) el.classList.add('hidden');
